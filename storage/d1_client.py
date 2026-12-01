@@ -314,6 +314,60 @@ class D1Client:
                     "player_visitor_name_2": _clean(_g(im, "player_visitor_name_2", "")),
                 })
 
+    # ------------------------------------------------------------ reconciliación
+    def reconcile_group(
+        self, competition_id, group_id, team_ids, encounter_ids, dry_run: bool = False,
+        matchday_number: int | None = None,
+    ) -> None:
+        """Borra del grupo lo que YA NO está en la página en vivo.
+
+        Los upserts nunca borran, así que sin esto quedan fantasmas para siempre:
+        - equipo retirado o RENOMBRADO (en FCTT el id de equipo es un slug del
+          nombre: "CTT COLLBATO" → "CTT COLLBATO LA CASSOLA" deja la fila vieja);
+        - INVERSIÓN DE CAMPO: el id del encuentro es `{jornada}_{local}_{visitante}`;
+          si la federación cambia local/visitante, el encuentro viejo se queda
+          'scheduled' con fecha pasada (falso "pendiente") junto al nuevo.
+
+        `team_ids` / `encounter_ids`: conjuntos VIVOS; `None` = no tocar esa tabla
+        (RFETM reconcilia equipos con la clasificación y encuentros jornada a
+        jornada). `matchday_number`: limita los encuentros a esa jornada. Un
+        conjunto vacío nunca reconcilia (borraría todo). Solo debe llamarse con la
+        página COMPLETA (el llamante lo comprueba); las sentencias van detrás de
+        los upserts de la misma página.
+        """
+        if team_ids is not None:
+            team_ids = [t for t in team_ids if t]
+        if encounter_ids is not None:
+            encounter_ids = [e for e in encounter_ids if e]
+        do_teams, do_enc = bool(team_ids), bool(encounter_ids)
+        if not do_teams and not do_enc:
+            return
+        if dry_run:
+            logger.info(f"[DRY-RUN] reconcile {group_id}"
+                        f"{f' J{matchday_number}' if matchday_number else ''}: "
+                        f"{len(team_ids or [])} equipos, {len(encounter_ids or [])} encuentros vivos")
+            return
+        c, g = _fmt(competition_id), _fmt(group_id)
+        fh = self._ensure_open()
+        if do_enc:
+            scope = f"competition_id={c} AND group_id={g}"
+            if matchday_number is not None:
+                scope += f" AND matchday_number={int(matchday_number)}"
+            enc_in = ", ".join(_fmt(e) for e in encounter_ids)
+            # 1) individuales de los encuentros fantasma (antes de borrar el encuentro)
+            fh.write(
+                f"DELETE FROM individual_match WHERE competition_id={c} AND encounter_id IN "
+                f"(SELECT id FROM encounter WHERE {scope} AND id NOT IN ({enc_in}));\n")
+            # 2) encuentros fantasma
+            fh.write(f"DELETE FROM encounter WHERE {scope} AND id NOT IN ({enc_in});\n")
+        if do_teams:
+            # 3) equipos que ya no están en la clasificación
+            team_in = ", ".join(_fmt(t) for t in team_ids)
+            fh.write(
+                f"DELETE FROM team WHERE competition_id={c} AND group_id={g} "
+                f"AND id NOT IN ({team_in});\n")
+        self._counts["reconcile"] += 1
+
     # ---------------------------------------------------------------- rànquings
     def save_ranking_root(self, competition_id, data, dry_run: bool = False) -> None:
         # Derivable en SQL (player_count = COUNT, last_edition = MAX). No-op.

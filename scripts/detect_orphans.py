@@ -14,13 +14,19 @@ Con --fix genera un SQL de borrado DIRIGIDO en output/sql/ para que lo revises y
 cargues tú (no borra nada solo). Es una auditoría bajo demanda (hace una petición
 por grupo), no forma parte de la carga semanal.
 
+Desde dic-2026 la carga de calendario RECONCILIA cada grupo que recarga (borra lo
+que ya no está en la web: ver FcttScraper._reconcile), y weekly_fctt.sh termina con
+`report_integrity` (chequeo SQL). Este script queda para auditar a fondo contra la
+web cuando report_integrity señale algo.
+
 Uso:
-  venv/bin/python scripts/detect_orphans.py [--rep all|estatals|rtb|rtg|rtt] [--fix]
+  SEASON=2026-2027 venv/bin/python scripts/detect_orphans.py [--rep all|estatals|rtb|rtg|rtt] [--fix]
 """
 from __future__ import annotations
 
 import argparse
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -39,16 +45,21 @@ from sources import (
 )
 from utils.http_client import HttpClient
 
-API_DIR = Path(__file__).resolve().parents[2] / "apps" / "api"
+# wrangler: como scripts/_lib.sh — TTS_WRANGLER_CWD (VPS) o, por defecto, el
+# apps/api del monorepo hermano (../ttwin/apps/api desde la raíz de tt-scrapper).
+_ROOT = Path(__file__).resolve().parents[1]
+API_DIR = Path(os.environ.get("TTS_WRANGLER_CWD")
+               or _ROOT.parent / "ttwin" / "apps" / "api")
+WRANGLER = os.environ.get("TTS_WRANGLER", "node_modules/.bin/wrangler")
 DB = "tt-data"
 
 
 def d1(sql: str) -> list[dict]:
     """Lanza una consulta a la D1 vía wrangler y devuelve las filas."""
     r = subprocess.run(
-        ["node_modules/.bin/wrangler", "d1", "execute", DB, "--remote", "--json",
-         "--command", sql],
+        [WRANGLER, "d1", "execute", DB, "--remote", "--json", "--command", sql],
         cwd=API_DIR, capture_output=True, text=True,
+        env={**os.environ, "NODE_OPTIONS": "--dns-result-order=ipv4first"},
     )
     if r.returncode != 0:
         print(r.stderr[:600], file=sys.stderr)
@@ -84,6 +95,9 @@ def main() -> None:
     ap.add_argument("--fix", action="store_true",
                     help="Genera el SQL de borrado dirigido en output/sql/ (no lo ejecuta).")
     args = ap.parse_args()
+    if not os.environ.get("SEASON"):
+        # sources.py cae a 2025-2026 sin SEASON: compararía la temporada pasada.
+        sys.exit("❌ Define SEASON (p.ej. SEASON=2026-2027) antes de auditar.")
 
     comps = [FCTT.id] + [FCTT_TERRITORIALS[k].id for k in ("rtb", "rtg", "rtt")]
     in_comps = ",".join(sqlstr(c) for c in comps)
@@ -124,13 +138,13 @@ def main() -> None:
     stmts: list[str] = []
     for comp, gid, slug, name in orphans:
         cnt = d1(f"SELECT COUNT(*) AS n FROM encounter WHERE competition_id={sqlstr(comp)} "
-                 f"AND group_id={sqlstr(gid)} AND (team_local_name={sqlstr(name)} "
-                 f"OR team_visitor_name={sqlstr(name)})")[0]["n"]
+                 f"AND group_id={sqlstr(gid)} AND (upper(team_local_name)=upper({sqlstr(name)}) "
+                 f"OR upper(team_visitor_name)=upper({sqlstr(name)}))")[0]["n"]
         print(f"  · {comp} / {gid}: {name}  ({cnt} encuentros fantasma)")
         stmts.append(
             f"DELETE FROM encounter WHERE competition_id={sqlstr(comp)} "
-            f"AND group_id={sqlstr(gid)} AND (team_local_name={sqlstr(name)} "
-            f"OR team_visitor_name={sqlstr(name)});")
+            f"AND group_id={sqlstr(gid)} AND (upper(team_local_name)=upper({sqlstr(name)}) "
+            f"OR upper(team_visitor_name)=upper({sqlstr(name)}));")
         stmts.append(
             f"DELETE FROM team WHERE competition_id={sqlstr(comp)} "
             f"AND group_id={sqlstr(gid)} AND id={sqlstr(slug)};")

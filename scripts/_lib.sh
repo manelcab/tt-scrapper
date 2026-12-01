@@ -134,3 +134,61 @@ if len(r)>LIMIT:
 grp={(x['comp'],x['grp']) for x in r}
 print(f'    → {len(r)} pendiente(s) en {len(grp)} grupo(s). Vuelve a lanzar la carga cuando se publiquen.')"
 }
+
+# report_integrity <competition_id...>:
+#   chequeo de COHERENCIA de la BD (solo SQL, sin tocar la web). Detecta los
+#   fantasmas que deja una carga solo-upsert y que la reconciliación por grupo
+#   (FcttScraper._reconcile / RfetmScraper._reconcile_*) debería haber limpiado; si aparece algo aquí, la
+#   reconciliación se ha saltado ese grupo (ver avisos "reconciliación omitida")
+#   o el grupo no se ha recargado desde el cambio (--force sobre ese grupo):
+#     · INVERSIÓN DE CAMPO: encuentro 'scheduled' cuyo inverso (misma jornada,
+#       local↔visitante) ya está jugado.
+#     · EQUIPO SIN ENCUENTROS (0 jugados y ausente del calendario) en un grupo
+#       que sí tiene: retirado (p.ej. CTT VILABLAREIX B en rtg-tercera).
+#     · POSICIÓN DUPLICADA en la clasificación: fila vieja de un equipo RENOMBRADO
+#       (el id es slug del nombre: "CTT COLLBATO" → "CTT COLLBATO LA CASSOLA").
+report_integrity() {
+  [ "$#" -gt 0 ] || return 0
+  local in
+  in="$(printf "'%s'," "$@")"; in="${in%,}"
+  echo "🧪 Coherencia de la BD (fantasmas de equipos retirados/renombrados o campo invertido):"
+  d1_json "
+      SELECT 'campo invertido' AS kind, a.competition_id AS comp, a.group_id AS grp,
+             'J'||a.matchday_number||' '||a.team_local_name||' vs '||a.team_visitor_name AS what
+      FROM encounter a JOIN encounter b
+        ON b.competition_id=a.competition_id AND b.group_id=a.group_id
+       AND b.matchday_number=a.matchday_number
+       AND b.team_local_id=a.team_visitor_id AND b.team_visitor_id=a.team_local_id
+      WHERE a.competition_id IN (${in}) AND a.status='scheduled' AND b.status='completed'
+      UNION ALL
+      SELECT 'equipo sin encuentros', t.competition_id, t.group_id,
+             t.name||' (pos '||IFNULL(t.position,'-')||', jugados '||IFNULL(t.played,0)||')'
+      FROM team t
+      WHERE t.competition_id IN (${in}) AND IFNULL(t.played,0)=0
+        AND EXISTS (SELECT 1 FROM encounter e WHERE e.competition_id=t.competition_id
+                    AND e.group_id=t.group_id)
+        AND NOT EXISTS (SELECT 1 FROM encounter e WHERE e.competition_id=t.competition_id
+                    AND e.group_id=t.group_id
+                    AND (upper(e.team_local_name)=upper(t.name)
+                         OR upper(e.team_visitor_name)=upper(t.name)))
+      UNION ALL
+      SELECT 'posición duplicada', competition_id, group_id,
+             'pos '||position||': '||group_concat(name, ' / ')
+      FROM team WHERE competition_id IN (${in}) AND position IS NOT NULL
+      GROUP BY competition_id, group_id, position HAVING COUNT(*)>1
+      ORDER BY 1, 2, 3;" \
+    | "$PY" -c "import json,sys
+try:
+    r=json.load(sys.stdin)[0]['results']
+except Exception:
+    print('    ↳ (no se pudo consultar la D1)'); sys.exit(0)
+if not r:
+    print('    ✅ sin incidencias.'); sys.exit(0)
+for x in r[:60]:
+    print(f\"    · {x['kind']:<22} {x['comp']:<11} {x['grp']:<16} {x['what']}\")
+if len(r)>60:
+    print(f'    · … y {len(r)-60} más')
+grp=sorted({(x['comp'],x['grp']) for x in r})
+print(f'    → {len(r)} incidencia(s) en {len(grp)} grupo(s). Recarga esos grupos con --force')
+print('      (la reconciliación borra lo que ya no está en la web) o audita con scripts/detect_orphans.py.')"
+}

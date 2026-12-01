@@ -3,6 +3,8 @@ from __future__ import annotations
 import time
 from typing import TYPE_CHECKING, Optional
 
+from bs4 import BeautifulSoup
+
 from models.competition import Category, Group
 from models.match import Matchday
 from parsers.fctt_html_parser import (
@@ -352,9 +354,42 @@ class FcttScraper(CompetitionScraper):
             f"   └─ 💾 {group.name}: {stats['matches']} jugados, "
             f"{stats['fixtures']} de calendario, {len(teams)} equipos"
         )
+        self._reconcile(storage, competition_id, group.id, html, teams, fixtures,
+                        stats, dry_run)
         if not dry_run:
             cache.set_group_hash(group.id, page_hash)
         return stats
+
+    @staticmethod
+    def _reconcile(storage, competition_id, group_id, html, teams, fixtures,
+                   stats, dry_run) -> None:
+        """Borra de la BD los equipos/encuentros del grupo que ya no están en la web
+        (retirados, renombrados, inversiones de campo). Ver D1Client.reconcile_group.
+
+        Salvaguarda: solo si la página se ha leído ENTERA — clasificación no vacía y
+        todos los `div.match-container` (salvo descansos) convertidos en encuentro.
+        Si el parser se ha saltado alguno, no se borra nada (un id que faltara por
+        un fallo de parseo se borraría de la BD).
+        """
+        reconcile = getattr(storage, "reconcile_group", None)
+        if reconcile is None:
+            return
+        soup = BeautifulSoup(html, "html.parser")
+        expected = sum(
+            1 for mc in soup.find_all("div", class_="match-container")
+            if "descansa" not in mc.get_text(" ", strip=True).lower()
+        )
+        if not teams or not fixtures or len(fixtures) != expected:
+            msg = (f"{group_id}: reconciliación omitida (equipos={len(teams)}, "
+                   f"encuentros={len(fixtures)}/{expected} en la página)")
+            logger.warning(f"   └─ ⚠️  {msg}")
+            stats["errors"].append(msg)
+            return
+        try:
+            reconcile(competition_id, group_id, [t.id for t in teams],
+                      [m.id for m in fixtures], dry_run)
+        except Exception as exc:
+            logger.warning(f"   └─ Error reconciliando {group_id}: {exc}")
 
     # ── Actas individuales (páginas de equipo) ────────────────────────────────
 

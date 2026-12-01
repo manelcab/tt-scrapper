@@ -115,4 +115,6 @@ analyze
 echo
 report_pending "rfetm_${SEASON_SHORT}"
 echo
+report_integrity "rfetm_${SEASON_SHORT}"
+echo
 echo "✅ RFETM: hecho."

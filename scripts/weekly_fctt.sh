@@ -162,4 +162,6 @@ analyze
 echo
 report_pending "${PENDING_COMPS[@]}"
 echo
+report_integrity "${PENDING_COMPS[@]}"
+echo
 echo "✅ FCTT: hecho."

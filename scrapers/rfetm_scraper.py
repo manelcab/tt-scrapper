@@ -2,6 +2,8 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from bs4 import BeautifulSoup
+
 from models.competition import Category, Group
 from models.match import Matchday
 from parsers.rfetm_html_parser import (
@@ -25,6 +27,29 @@ if TYPE_CHECKING:
 logger = get_logger(__name__)
 
 _COMPETITION_ID = RFETM.id
+
+
+def _fix_repeated_team_id(m, name_to_id: dict[str, str], group_id: str) -> None:
+    """La RFETM publica a veces un partido con los DOS enlaces de equipo apuntando
+    al mismo `equipo=` (visto en 3ª femenina: "TEMESPIN … PROMESAS" vs "FUENCARRAL
+    TM", ambos con equipo=20222788). El id del encuentro saldría `J_X_X`, roto y
+    distinto del que tendrá cuando la RFETM lo corrija. Si local y visitante
+    comparten id, se resuelve cada lado por su NOMBRE en la clasificación del
+    grupo (mismo espacio de ids). Si no se puede, se deja como está y se avisa.
+    """
+    if m.team_local_id != m.team_visitor_id:
+        return
+    loc = name_to_id.get(m.team_local_name, m.team_local_id)
+    vis = name_to_id.get(m.team_visitor_name, m.team_visitor_id)
+    if loc == vis:
+        logger.warning(f"   └─ ⚠️  {group_id}: id de equipo repetido sin resolver en {m.id} "
+                       f"({m.team_local_name} vs {m.team_visitor_name})")
+        return
+    old_id = m.id
+    m.team_local_id, m.team_visitor_id = loc, vis
+    m.id = f"{m.matchday_number}_{loc}_{vis}"
+    logger.warning(f"   └─ ⚠️  {group_id}: enlace de equipo erróneo en la RFETM, "
+                   f"{old_id} → {m.id} ({m.team_local_name} vs {m.team_visitor_name})")
 
 
 class RfetmScraper(CompetitionScraper):
@@ -90,6 +115,11 @@ class RfetmScraper(CompetitionScraper):
                 logger.info(f"   └─ 📊 {len(teams)} equipos en clasificación")
             except Exception as exc:
                 logger.warning(f"   └─ Error guardando clasificación: {exc}")
+            self._reconcile_teams(firestore, group.id, teams, stats, dry_run)
+
+        # Nombre → id de equipo (eqdat de la clasificación = equipo= de los partidos),
+        # para corregir enlaces erróneos de la RFETM (ver _fix_repeated_team_id).
+        name_to_id = {t.name: t.id for t in teams}
 
         # Discover available jornadas
         max_jornada = parse_max_jornada(html0)
@@ -141,8 +171,11 @@ class RfetmScraper(CompetitionScraper):
             # Partidos de calendario aún no jugados (para "próximos partidos").
             # Comparten id compuesto con su versión ya disputada, así que se
             # descartan los que ya aparecen como completed en esta misma jornada.
+            fixtures_all = parse_fixtures(html_j, jornada_n)
+            for m in matches + fixtures_all:
+                _fix_repeated_team_id(m, name_to_id, group.id)
             played_ids = {m.id for m in completed}
-            scheduled = [f for f in parse_fixtures(html_j, jornada_n) if f.id not in played_ids]
+            scheduled = [f for f in fixtures_all if f.id not in played_ids]
             to_save = completed + scheduled
 
             if not to_save:
@@ -198,6 +231,8 @@ class RfetmScraper(CompetitionScraper):
                 stats["errors"].append(msg)
                 continue
 
+            self._reconcile_jornada(firestore, group.id, jornada_n, html_j,
+                                    matches, fixtures_all, stats, dry_run)
             if not dry_run:
                 cache.set_matchday_hash(cache_key, page_hash)
             new_jornadas += 1
@@ -210,3 +245,55 @@ class RfetmScraper(CompetitionScraper):
             logger.info(f"   └─ {skipped_jornadas} jornadas sin cambios (hash)")
 
         return stats
+
+    # ── Reconciliación (borrar lo que ya no está en la web) ────────────────────
+    # Los upserts nunca borran: un equipo retirado o un encuentro con el campo
+    # invertido (id `{jornada}_{local}_{visitante}`) quedarían como fantasmas.
+    # Ver D1Client.reconcile_group. Solo se reconcilia con la página leída ENTERA.
+
+    @staticmethod
+    def _reconcile_teams(storage, group_id, teams, stats, dry_run) -> None:
+        reconcile = getattr(storage, "reconcile_group", None)
+        if reconcile is None or not teams:
+            return
+        # Clasificación completa = posiciones 1..n sin huecos.
+        if sorted(t.position for t in teams) != list(range(1, len(teams) + 1)):
+            msg = f"{group_id}: reconciliación de equipos omitida (clasificación con huecos)"
+            logger.warning(f"   └─ ⚠️  {msg}")
+            stats["errors"].append(msg)
+            return
+        try:
+            reconcile(_COMPETITION_ID, group_id, [t.id for t in teams], None, dry_run)
+        except Exception as exc:
+            logger.warning(f"   └─ Error reconciliando equipos de {group_id}: {exc}")
+
+    @staticmethod
+    def _reconcile_jornada(storage, group_id, jornada_n, html, matches, fixtures,
+                           stats, dry_run) -> None:
+        reconcile = getattr(storage, "reconcile_group", None)
+        if reconcile is None:
+            return
+        soup = BeautifulSoup(html, "html.parser")
+        # Mismos selectores que parse_matches / parse_fixtures: cada tabla de
+        # partido de la página debe haberse convertido en un Match.
+        exp_matches = sum(1 for t in soup.find_all("table", class_="table-sm")
+                          if "border: #F1F1F0" in t.get("style", ""))
+        exp_fixtures = 0
+        for t in soup.find_all("table", class_="table-borderless"):
+            tr = t.find("tr")
+            if tr and sum(1 for a in tr.find_all("a", href=True)
+                          if "equipo=" in a["href"]) >= 2:
+                exp_fixtures += 1
+        live = [m.id for m in matches] + [f.id for f in fixtures]
+        if not live or len(matches) != exp_matches or len(fixtures) != exp_fixtures:
+            if live:
+                msg = (f"{group_id} J{jornada_n}: reconciliación omitida (jugados "
+                       f"{len(matches)}/{exp_matches}, calendario {len(fixtures)}/{exp_fixtures})")
+                logger.warning(f"   └─ ⚠️  {msg}")
+                stats["errors"].append(msg)
+            return
+        try:
+            reconcile(_COMPETITION_ID, group_id, None, live, dry_run,
+                      matchday_number=jornada_n)
+        except Exception as exc:
+            logger.warning(f"   └─ Error reconciliando {group_id} J{jornada_n}: {exc}")
