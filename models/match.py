@@ -5,6 +5,38 @@ from datetime import datetime
 from typing import Optional
 
 
+# Letras de alineación de un acta. Un encuentro enfrenta el bloque ABC al XYZ
+# (cuál le toca a cada equipo se sortea, no depende del campo) en el orden fijo
+# AY BX CZ AX CY BZ; el doble (solo con 3-3) se marca "D" en la RFETM y "Db" en
+# fctt.cat, y aquí se guarda siempre como "D".
+ABC_LETTERS = frozenset("ABC")
+XYZ_LETTERS = frozenset("XYZ")
+DOUBLES_LETTER = "D"
+
+
+def normalize_letter(raw: str) -> str:
+    """Letra de una fila del acta → 'A'…'C' | 'X'…'Z' | 'D' (doble) | '' (otra)."""
+    txt = (raw or "").strip().upper()
+    if txt in ABC_LETTERS or txt in XYZ_LETTERS:
+        return txt
+    if txt in ("D", "DB", "DOBLE", "DOBLES"):
+        return DOUBLES_LETTER
+    return ""
+
+
+def abc_side(individual_matches) -> str:
+    """'local' | 'visitor' según qué equipo jugó con ABC ('' si no se sabe)."""
+    for im in individual_matches or []:
+        # Acepta modelos y dicts (algún camino serializa antes de guardar).
+        get = im.get if isinstance(im, dict) else (lambda k, d="": getattr(im, k, d))
+        loc, vis = get("letter_local", "") or "", get("letter_visitor", "") or ""
+        if loc in ABC_LETTERS and vis in XYZ_LETTERS:
+            return "local"
+        if loc in XYZ_LETTERS and vis in ABC_LETTERS:
+            return "visitor"
+    return ""
+
+
 @dataclass
 class SetScore:
     local: int
@@ -26,6 +58,9 @@ class IndividualMatch:
     player_local_license_2: str = ""
     player_visitor_name_2: str = ""
     player_visitor_license_2: str = ""
+    # Letra con la que jugó cada lado en esta fila del acta (ver normalize_letter).
+    letter_local: str = ""
+    letter_visitor: str = ""
 
     @property
     def sets_won_local(self) -> int:
@@ -49,6 +84,9 @@ class IndividualMatch:
             "player_visitor_license": self.player_visitor_license,
             "is_doubles": self.is_doubles,
         }
+        if self.letter_local or self.letter_visitor:
+            d["letter_local"] = self.letter_local
+            d["letter_visitor"] = self.letter_visitor
         if self.is_doubles:
             d["player_local_name_2"] = self.player_local_name_2
             d["player_local_license_2"] = self.player_local_license_2

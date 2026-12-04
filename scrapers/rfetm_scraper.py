@@ -223,6 +223,10 @@ class RfetmScraper(CompetitionScraper):
                     matchday,
                     to_save,
                     dry_run,
+                    # La página de jornada trae resultado y acta juntos: un
+                    # encuentro jugado sin acta (la retiró la federación) no
+                    # debe conservar individuales viejos.
+                    prune_individuals=True,
                 )
                 logger.info(f"   └─ 💾 Jornada {jornada_n} guardada")
             except Exception as exc:

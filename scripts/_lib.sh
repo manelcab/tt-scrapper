@@ -145,6 +145,9 @@ print(f'    → {len(r)} pendiente(s) en {len(grp)} grupo(s). Vuelve a lanzar la
 #       local↔visitante) ya está jugado.
 #     · EQUIPO SIN ENCUENTROS (0 jugados y ausente del calendario) en un grupo
 #       que sí tiene: retirado (p.ej. CTT VILABLAREIX B en rtg-tercera).
+#     · ACTA EN NO JUGADO: individuales de un encuentro que ya no está jugado
+#       (equipo retirado: la federación anula sus encuentros). La carga los borra
+#       desde dic-2026 (D1Client._prune_individuals) al recargar ese grupo.
 #     · POSICIÓN DUPLICADA en la clasificación: fila vieja de un equipo RENOMBRADO
 #       (el id es slug del nombre: "CTT COLLBATO" → "CTT COLLBATO LA CASSOLA").
 report_integrity() {
@@ -171,6 +174,13 @@ report_integrity() {
                     AND e.group_id=t.group_id
                     AND (upper(e.team_local_name)=upper(t.name)
                          OR upper(e.team_visitor_name)=upper(t.name)))
+      UNION ALL
+      SELECT 'acta en no jugado', e.competition_id, e.group_id,
+             'J'||e.matchday_number||' '||e.team_local_name||' vs '||e.team_visitor_name
+      FROM encounter e
+      WHERE e.competition_id IN (${in}) AND IFNULL(e.status,'')<>'completed'
+        AND EXISTS (SELECT 1 FROM individual_match im
+                    WHERE im.competition_id=e.competition_id AND im.encounter_id=e.id)
       UNION ALL
       SELECT 'posición duplicada', competition_id, group_id,
              'pos '||position||': '||group_concat(name, ' / ')

@@ -24,6 +24,7 @@ from collections import defaultdict
 from datetime import datetime, timezone
 from typing import Any
 
+from models.match import abc_side
 from sources import parse_ranking_label
 from utils.logger import get_logger
 
@@ -55,14 +56,15 @@ _TABLES: dict[str, tuple[list[str], list[str]]] = {
         ["group_id", "matchday_number", "date", "status", "acta_url",
          "team_local_id", "team_local_name", "score_local",
          "team_visitor_id", "team_visitor_name", "score_visitor",
-         "venue", "referee"],
+         "venue", "referee", "abc_side"],
     ),
     "individual_match": (
         ["competition_id", "encounter_id", "ord"],
         ["player_local_lic", "player_local_name",
          "player_visitor_lic", "player_visitor_name", "winner", "sets",
          "is_doubles", "player_local_lic_2", "player_local_name_2",
-         "player_visitor_lic_2", "player_visitor_name_2"],
+         "player_visitor_lic_2", "player_visitor_name_2",
+         "letter_local", "letter_visitor"],
     ),
     "player": (
         ["federation", "lic"],
@@ -253,8 +255,21 @@ class D1Client:
 
     def save_matchday_with_matches(
         self, competition_id, category_id, group_id, matchday, matches,
-        dry_run: bool = False,
+        dry_run: bool = False, prune_individuals: bool = False,
     ) -> None:
+        """Upsert de la jornada, sus encuentros y sus partidos individuales.
+
+        Los individuales que ya no publica la web se BORRAN (un upsert solo no
+        lo haría y quedarían actas fantasma):
+          · encuentro no jugado (aplazado, o anulado al retirarse un equipo) →
+            fuera todos sus individuales;
+          · encuentro con acta → fuera las filas por encima de la última leída;
+          · encuentro jugado SIN acta → fuera todos, pero solo con
+            `prune_individuals=True`: lo pide la RFETM, que lee resultado y acta
+            en la misma página (p.ej. resultado por decisión de la Juez Único, que
+            retira el acta). La FCTT no: su calendario llega sin actas y estas se
+            cargan aparte, así que borraría las buenas.
+        """
         if dry_run:
             logger.info(
                 f"[DRY-RUN] matchday {matchday.number} + {len(matches)} encuentro(s)"
@@ -295,6 +310,11 @@ class D1Client:
                 enc["venue"] = venue
             if referee:
                 enc["referee"] = referee
+            # Qué equipo jugó con ABC (sorteo): sale de las letras del acta.
+            # Igual que venue/referee, solo si hay acta, para no pisar con NULL.
+            side = abc_side(_g(match, "individual_matches", []) or [])
+            if side:
+                enc["abc_side"] = side
             self._emit("encounter", enc)
             for im in _g(match, "individual_matches", []) or []:
                 self._emit("individual_match", {
@@ -312,7 +332,22 @@ class D1Client:
                     "player_local_name_2": _clean(_g(im, "player_local_name_2", "")),
                     "player_visitor_lic_2": _clean(_g(im, "player_visitor_license_2", "")),
                     "player_visitor_name_2": _clean(_g(im, "player_visitor_name_2", "")),
+                    "letter_local": _clean(_g(im, "letter_local", "")),
+                    "letter_visitor": _clean(_g(im, "letter_visitor", "")),
                 })
+            self._prune_individuals(competition_id, match, prune_individuals)
+
+    def _prune_individuals(self, competition_id, match, prune_unplayed_acta: bool) -> None:
+        """DELETE de los individuales de `match` que ya no están en la fuente."""
+        ords = [o for im in (_g(match, "individual_matches", []) or [])
+                if (o := _g(im, "order")) is not None]
+        where = (f"competition_id={_fmt(competition_id)} "
+                 f"AND encounter_id={_fmt(_g(match, 'id'))}")
+        if ords:
+            where += f" AND ord > {int(max(ords))}"
+        elif _g(match, "status") == "completed" and not prune_unplayed_acta:
+            return
+        self._ensure_open().write(f"DELETE FROM individual_match WHERE {where};\n")
 
     # ------------------------------------------------------------ reconciliación
     def reconcile_group(

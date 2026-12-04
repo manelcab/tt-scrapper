@@ -7,7 +7,7 @@ from typing import Optional
 from bs4 import BeautifulSoup, Tag
 
 from models.competition import Category, Group
-from models.match import IndividualMatch, Match, Matchday, SetScore
+from models.match import IndividualMatch, Match, Matchday, SetScore, normalize_letter
 from models.team import Team
 
 from sources import RFETM, season_year_for_month
@@ -413,8 +413,12 @@ def _parse_individual_matches(
             pair1 = [_parse_player_cell(cells[1])]
             pair2 = [_parse_player_cell(cells[3])]
 
+        letter2 = cells[2].get_text(strip=True)
         local_pair, visitor_pair = (
             (pair1, pair2) if first_col_is_local else (pair2, pair1)
+        )
+        local_letter, visitor_letter = (
+            (letter1, letter2) if first_col_is_local else (letter2, letter1)
         )
         local_lic, local_name = local_pair[0]
         visitor_lic, visitor_name = visitor_pair[0]
@@ -454,6 +458,8 @@ def _parse_individual_matches(
             player_local_license=local_lic,
             player_visitor_license=visitor_lic,
             is_doubles=is_doubles,
+            letter_local=normalize_letter(local_letter),
+            letter_visitor=normalize_letter(visitor_letter),
         )
         if is_doubles:
             im.player_local_license_2, im.player_local_name_2 = local_pair[1]

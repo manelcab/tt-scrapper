@@ -126,6 +126,7 @@ class FirestoreClient:
         matchday: "Matchday",
         matches: "list[Match]",
         dry_run: bool = False,
+        prune_individuals: bool = False,  # solo lo usa D1Client
     ) -> None:
         base = (
             f"competitions/{competition_id}"

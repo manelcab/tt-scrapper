@@ -176,10 +176,13 @@ CREATE TABLE IF NOT EXISTS encounter (
   -- Terreny de joc / Lugar: dirección donde se juega (pista del equipo local).
   -- referee = Àrbitre / Árbitro (solo categorías nacionales, no siempre).
   venue TEXT, referee TEXT,
+  -- Qué equipo jugó con el bloque ABC ('local' | 'visitor'); el otro, XYZ. Se
+  -- sortea (no depende del campo). Sale de las letras del acta; NULL sin acta.
+  abc_side TEXT,
   PRIMARY KEY (competition_id, id)
 ) WITHOUT ROWID;
 
--- ord = puesto (1..5) en el que se alineó el jugador.
+-- ord = orden de la fila en el acta (1..7; el 7 suele ser el doble).
 -- La federación de las licencias se obtiene por competition_id → competition.federation.
 CREATE TABLE IF NOT EXISTS individual_match (
   competition_id TEXT NOT NULL, encounter_id TEXT NOT NULL, ord INTEGER NOT NULL,
@@ -187,10 +190,35 @@ CREATE TABLE IF NOT EXISTS individual_match (
   player_visitor_lic TEXT, player_visitor_name TEXT,
   winner TEXT,                        -- 'local' | 'visitor'
   sets TEXT,                          -- JSON [{local, visitor}, …]
-  -- Dobles (RTBTT): el partido que decide un encuentro 3-3. Lleva DOS jugadores
-  -- por lado; los segundos van aquí para no perderlos (columnas nullable).
+  -- Dobles: el partido que decide un encuentro 3-3 (o el 3º en las ligas
+  -- femeninas de 2 de fctt.cat). Lleva DOS jugadores por lado; los segundos van
+  -- aquí para no perderlos (columnas nullable).
   is_doubles INTEGER DEFAULT 0,
   player_local_lic_2 TEXT, player_local_name_2 TEXT,
   player_visitor_lic_2 TEXT, player_visitor_name_2 TEXT,
+  -- Letra con la que jugó cada lado en esta fila: A|B|C|X|Y|Z, o D en el doble.
+  -- Orden fijo del acta: AY BX CZ AX CY BZ (+ D). Ver v_player_letter.
+  letter_local TEXT, letter_visitor TEXT,
   PRIMARY KEY (competition_id, encounter_id, ord)
 ) WITHOUT ROWID;
+
+-- Una fila por (jugador, partido individual) con la letra que jugó y su equipo.
+-- Para Kayzen: "letras más probables de un jugador". Cada jugador juega 2
+-- partidos por encuentro, así que hay que contar COUNT(DISTINCT encounter_id).
+-- Excluye los dobles. Ver design/PARA-KAYZEN-letras.md.
+CREATE VIEW IF NOT EXISTS v_player_letter AS
+SELECT im.competition_id, e.group_id, e.matchday_number, e.date, im.encounter_id,
+       im.ord, e.team_local_id AS team_id, e.team_local_name AS team_name,
+       im.player_local_lic AS lic, im.player_local_name AS name,
+       im.letter_local AS letter, 'local' AS side
+FROM individual_match im
+JOIN encounter e ON e.competition_id = im.competition_id AND e.id = im.encounter_id
+WHERE im.is_doubles = 0 AND im.letter_local IN ('A','B','C','X','Y','Z')
+UNION ALL
+SELECT im.competition_id, e.group_id, e.matchday_number, e.date, im.encounter_id,
+       im.ord, e.team_visitor_id, e.team_visitor_name,
+       im.player_visitor_lic, im.player_visitor_name,
+       im.letter_visitor, 'visitor'
+FROM individual_match im
+JOIN encounter e ON e.competition_id = im.competition_id AND e.id = im.encounter_id
+WHERE im.is_doubles = 0 AND im.letter_visitor IN ('A','B','C','X','Y','Z');

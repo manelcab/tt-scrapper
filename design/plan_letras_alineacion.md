@@ -1,9 +1,10 @@
 # Plan: letras de alineación (A/B/C · X/Y/Z) por partido individual
 
-> Estado: **análisis** (2026-12-04), sin implementar. Objetivo: guardar con qué
-> letra jugó cada jugador en cada partido de cada encuentro, en todas las ligas,
-> para que Kayzen pueda mostrar las letras más probables de un jugador en su
-> próximo encuentro.
+> Estado (2026-12-04): **hecho y cargado**. Fase 0 (RFETM), fase 1 (letras +
+> `abc_side`, migración aplicada en la D1 remota, recarga --force de RFETM y
+> fctt.cat) y fase 2 (vista `v_player_letter` + `PARA-KAYZEN-letras.md`). Además,
+> la carga borra los individuales que la web ya no publica
+> (`D1Client._prune_individuals`) y `report_integrity` avisa de "acta en no jugado".
 
 ## 1. Lo que publican las fuentes (medido en vivo, temporada 2026-2027)
 
@@ -58,7 +59,7 @@ rfetm_jornada_dobles.html`) y chequeo `report_no_individuals` por jornada en
 ### Fase 0 — Arreglar la RFETM — HECHA (ver §2)
 `weekly_rfetm.sh --force` para recargar la temporada (~32 min).
 
-### Fase 1 — Guardar las letras
+### Fase 1 — Guardar las letras — HECHA
 **Esquema (`d1/alter_individual_match_letters.sql`):**
 ```sql
 ALTER TABLE individual_match ADD COLUMN letter_local TEXT;    -- A|B|C|X|Y|Z|D
@@ -96,7 +97,7 @@ descargar, las letras se deducen del orden fijo: el jugador local de la fila 1
 reaparece en la fila 4 si el local es ABC (A juega 1 y 4) o en la fila 5 si es
 XYZ (Y juega 1 y 5). Solo vale para el formato 6+1 con `ord` sin huecos.
 
-### Fase 2 — Lectura para Kayzen
+### Fase 2 — Lectura para Kayzen — HECHA (vista + `PARA-KAYZEN-letras.md`)
 Vista en la D1 (un jugador juega 2 partidos por encuentro, así que se cuenta por
 encuentro, no por fila):
 ```sql

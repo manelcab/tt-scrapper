@@ -30,7 +30,7 @@ from typing import Optional
 from bs4 import BeautifulSoup, Tag
 
 from models.competition import Category, Group
-from models.match import IndividualMatch, Match, SetScore
+from models.match import IndividualMatch, Match, SetScore, normalize_letter
 from models.team import Team
 from sources import FCTT, season_year_for_month
 from utils.text import slugify
@@ -563,6 +563,10 @@ def _parse_individual(row: Tag, order: int) -> Optional[IndividualMatch]:
         player_local_license=local_players[0][1],
         player_visitor_license=visitor_players[0][1],
         is_doubles=is_doubles,
+        # Letras del acta (celda 0 = columna izquierda, celda 2 = derecha). Si el
+        # acta viene girada respecto al local, `_flip` las intercambia.
+        letter_local=normalize_letter(cells[0].get_text(strip=True)),
+        letter_visitor=normalize_letter(cells[2].get_text(strip=True)),
     )
 
     if is_doubles and len(local_players) > 1 and len(visitor_players) > 1:
@@ -606,6 +610,10 @@ def _flip(match: IndividualMatch) -> IndividualMatch:
     match.player_local_license_2, match.player_visitor_license_2 = (
         match.player_visitor_license_2,
         match.player_local_license_2,
+    )
+    match.letter_local, match.letter_visitor = (
+        match.letter_visitor,
+        match.letter_local,
     )
     match.sets = [SetScore(local=s.visitor, visitor=s.local) for s in match.sets]
     match.winner = "visitor" if match.winner == "local" else "local"

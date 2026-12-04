@@ -160,6 +160,9 @@ class PdfParser:
                     player_visitor_license=m.group(5),
                     sets=sets,
                     winner="local" if sets_local > sets_visitor else "visitor",
+                    # El PDF pone el equipo ABC como local (ver team_abc).
+                    letter_local=m.group(1),
+                    letter_visitor=m.group(4),
                 ))
                 continue
 
@@ -193,6 +196,8 @@ class PdfParser:
                     sets=sets,
                     winner="local" if d1["sets_local"] > d1["sets_visitor"] else "visitor",
                     is_doubles=True,
+                    letter_local="D",
+                    letter_visitor="D",
                     player_local_name_2=m.group(2).strip(),
                     player_local_license_2=m.group(1),
                     player_visitor_name_2=m.group(4).strip(),
