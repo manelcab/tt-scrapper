@@ -18,6 +18,14 @@ RFETM_INDEX = RFETM.index_url
 
 _LOCAL_LETTERS = frozenset({"A", "B", "C"})
 _VISITOR_LETTERS = frozenset({"X", "Y", "Z"})
+# Fila del doble (solo con 3-3): letra "D" en los dos lados y dos jugadores por
+# celda, cada uno con su enlace (el número del enlace es la licencia).
+_DOUBLES_LETTER = "D"
+# Clase de la tabla del acta (individuales) dentro de cada encuentro. La web usa
+# `table-bordered`; el parser buscaba `table-borderer` y por eso la temporada
+# 2026-2027 se cargó sin individuales. Se aceptan las dos.
+_ACTA_TABLE_CLASSES = frozenset({"table-bordered", "table-borderer"})
+_LINK_LIC_RE = re.compile(r"(\d+)")
 _SET_RE = re.compile(r"^(\d+)-(\d+)$")
 _LIC_RE = re.compile(r"Lic:\s*(\d+)")
 _EQUIPO_RE = re.compile(r"equipo=(\d+)")
@@ -335,7 +343,9 @@ def _parse_match_table(table: Tag, jornada_n: int) -> Optional[Match]:
     # Individual matches from nested borderer table
     individual_matches: list[IndividualMatch] = []
     for td in table.find_all("td"):
-        borderer = td.find("table", class_="table-borderer")
+        borderer = td.find(
+            "table", class_=lambda c: bool(c) and c in _ACTA_TABLE_CLASSES
+        )
         if borderer:
             individual_matches = _parse_individual_matches(
                 borderer, local_name, visitor_name
@@ -386,18 +396,28 @@ def _parse_individual_matches(
             continue
 
         letter1 = cells[0].get_text(strip=True).upper()
-        if letter1 not in _LOCAL_LETTERS and letter1 not in _VISITOR_LETTERS:
+        is_doubles = letter1 == _DOUBLES_LETTER
+        if (
+            not is_doubles
+            and letter1 not in _LOCAL_LETTERS
+            and letter1 not in _VISITOR_LETTERS
+        ):
             continue
 
-        lic1, name1 = _parse_player_cell(cells[1])
-        lic2, name2 = _parse_player_cell(cells[3])
-
-        if first_col_is_local:
-            local_lic, local_name = lic1, name1
-            visitor_lic, visitor_name = lic2, name2
+        if is_doubles:
+            pair1 = _parse_doubles_cell(cells[1])
+            pair2 = _parse_doubles_cell(cells[3])
+            if len(pair1) < 2 or len(pair2) < 2:
+                continue
         else:
-            local_lic, local_name = lic2, name2
-            visitor_lic, visitor_name = lic1, name1
+            pair1 = [_parse_player_cell(cells[1])]
+            pair2 = [_parse_player_cell(cells[3])]
+
+        local_pair, visitor_pair = (
+            (pair1, pair2) if first_col_is_local else (pair2, pair1)
+        )
+        local_lic, local_name = local_pair[0]
+        visitor_lic, visitor_name = visitor_pair[0]
 
         # Set scores from cells[4..8] — perspective of left (col-1) player
         # Stop at hidden-xs cells (game-score / running-score columns)
@@ -424,7 +444,7 @@ def _parse_individual_matches(
         winner = "local" if sets_local > sets_visitor else "visitor"
 
         order += 1
-        individual_matches.append(IndividualMatch(
+        im = IndividualMatch(
             id=str(order),
             order=order,
             player_local_name=local_name,
@@ -433,9 +453,32 @@ def _parse_individual_matches(
             winner=winner,
             player_local_license=local_lic,
             player_visitor_license=visitor_lic,
-        ))
+            is_doubles=is_doubles,
+        )
+        if is_doubles:
+            im.player_local_license_2, im.player_local_name_2 = local_pair[1]
+            im.player_visitor_license_2, im.player_visitor_name_2 = visitor_pair[1]
+        individual_matches.append(im)
 
     return individual_matches
+
+
+def _parse_doubles_cell(td: Tag) -> list[tuple[str, str]]:
+    """Celda de un doble → [(licencia, nombre), …], uno por enlace.
+
+    Cada jugador va en su propio `<a>` (separados por `<br>`); el número del
+    `href` (`view.php?jugador=27808…` o `#23573#`) es su licencia, la misma que
+    imprime "Lic:" en las filas individuales.
+    """
+    players: list[tuple[str, str]] = []
+    for a in td.find_all("a"):
+        name = a.get_text(strip=True)
+        if not name:
+            continue
+        href = a.get("href", "") or ""
+        m = _LINK_LIC_RE.search(href.split("jugador=")[-1])
+        players.append((m.group(1) if m else "", name))
+    return players
 
 
 def _infer_first_col_is_local(header_row: Tag, outer_local: str, outer_visitor: str) -> bool:

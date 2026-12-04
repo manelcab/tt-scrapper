@@ -23,7 +23,7 @@ def _match_table(place_row: str) -> str:
         "<td><a href='?equipo=2'>VISITANTE TM</a></td>"
         "</tr>"
         "<tr><td colspan='7'>"
-        "<table class='table-borderer'><tr><td>A</td><td>Lic: 1 JUGADOR</td>"
+        "<table class='table table-bordered'><tr><td>A</td><td>Lic: 1 JUGADOR</td>"
         "<td>X</td><td>Lic: 2 RIVAL</td></tr></table>"
         f"{place_row}"
         "</td></tr>"
@@ -101,3 +101,53 @@ def test_parse_standings_eight_columns_no_draws():
     t1 = teams[1]
     assert (t1.matches_played, t1.matches_won, t1.matches_lost) == (3, 2, 1)
     assert (t1.games_for, t1.games_against, t1.points) == (12, 8, 5)
+
+
+# ── Jornada REAL (División de Honor femenina, J2 2026-2027) ──────────────────
+# Tiene 2 encuentros 4-3 con doble y 3 actas giradas (ABC = visitante), así que
+# cubre la orientación de la tabla interior y la fila "D" del doble. La clase
+# real del acta es `table-bordered`: con HTML sintético el parser buscaba
+# `table-borderer` y la temporada se cargó sin individuales sin que ningún test
+# lo detectara.
+_FIXTURE = Path(__file__).parent / "fixtures" / "rfetm_jornada_dobles.html"
+
+
+def _real_matches():
+    return parse_matches(_FIXTURE.read_text(encoding="utf-8"), 2)
+
+
+def test_real_jornada_extracts_individuals():
+    matches = _real_matches()
+    assert len(matches) == 5
+    assert all(len(m.individual_matches) >= 6 for m in matches)
+
+
+def test_real_jornada_individuals_add_up_to_score():
+    """Los partidos ganados por cada lado suman el marcador oficial: si una acta
+    girada no se reorientara, el reparto saldría invertido."""
+    for m in _real_matches():
+        won_local = sum(1 for im in m.individual_matches if im.winner == "local")
+        won_visitor = sum(1 for im in m.individual_matches if im.winner == "visitor")
+        assert (won_local, won_visitor) == (m.score_local, m.score_visitor), m.id
+
+
+def test_real_jornada_reads_doubles_with_licences():
+    by_id = {m.id: m for m in _real_matches()}
+    m = by_id["2_788_20222605"]  # CIDADE DE NARON 4-3 LA ATALAYA
+    assert len(m.individual_matches) == 7
+    d = m.individual_matches[-1]
+    assert d.is_doubles and d.order == 7 and d.winner == "local"
+    assert (d.player_local_license, d.player_local_license_2) == ("27808", "23573")
+    assert (d.player_visitor_license, d.player_visitor_license_2) == ("20849", "48272")
+    assert d.player_local_name_2 == "MONTERO CAAVEIRO, CANDELA"
+    assert [(s.local, s.visitor) for s in d.sets] == [
+        (11, 6), (8, 11), (9, 11), (11, 7), (11, 7)
+    ]
+    assert sum(1 for im in m.individual_matches if im.is_doubles) == 1
+
+
+def test_real_jornada_no_doubles_when_not_tied():
+    by_id = {m.id: m for m in _real_matches()}
+    m = by_id["2_866_20222677"]  # 4-2: sin doble
+    assert len(m.individual_matches) == 6
+    assert not any(im.is_doubles for im in m.individual_matches)

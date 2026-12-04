@@ -1,0 +1,872 @@
+
+
+<!DOCTYPE html>
+
+<head>
+        <meta charset="utf-8">
+        <link rel="icon" href="favicon.ico">
+        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+        <link href="../../fontawesome/css/all.min.css" rel="stylesheet">
+        
+        <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+
+        <!-- Scripts -->
+        <script src="../../js/jquery-3.3.1.js"></script>
+        <script src="../../js/app.js"></script>   
+
+        <link href="../../css/app.css" rel="stylesheet">
+        <link href="../../css/estilo.css" rel="stylesheet">
+
+
+        <link href="style.css" rel="stylesheet">
+
+        <style>
+                @media (max-width:1024px) {
+
+                        table {
+                                font-size: 12px;
+                        }
+                }
+                @media (max-width:760px) {
+
+                        table {
+                                font-size: 10px;
+                        }
+                }
+
+                @media (max-width:504px) {
+
+                        table {
+                                font-size: 8px;
+                        }
+                }
+
+                .tdacta {
+
+                        max-width: 5px;
+
+                        overflow: hidden;
+
+                        white-space: nowrap;
+
+                        text-overflow: ellipsis;
+                }
+
+                A.link_white {
+                        text-decoration: bold;
+                        color: #ffffff;
+                }
+
+                A.link_white:hover {
+                        text-decoration: bold;
+                        color: #ffccff;
+                }
+				</style>
+</head>
+
+
+
+<body>
+        <nav class="navbar navbar-light bg-white fixed-top navbar-expand-xl">    
+    <div class="container">
+        <a class="navbar-brand" href="/">
+		<img src="/images/logo.png" class="d-none d-xl-block h-100" alt="logo RFETM">
+		<img src="/images/logomovil.png" class="d-block d-xl-none h-100" alt="logo RFETM">
+		</a>
+        <button class="navbar-toggler custom-toggler" type="button" data-toggle="collapse" data-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon text-secondary"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNavDropdown">
+            <ul class="navbar-nav ml-1 mr-auto">
+                <li class="nav-item ml-3">
+                    <a class="nav-link" href="/resultados">INICIO</a>
+                </li>
+                <li class="nav-item dropdown ml-3">
+                    <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                    SUPERDIVISIÓN
+                    </a>
+                    <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+                        <a class="dropdown-item" href="view.php?liga=MQ==&grupo=0&subgrupo=S&jornada=0&sexo=M">Superdivisión Masculina</a>
+                        <div class="dropdown-divider"></div>
+						<a class="dropdown-item" href="view.php?liga=MQ==&grupo=0&subgrupo=S&jornada=0&sexo=F">Liga IBERDROLA Superdivisión Femenina</a>           
+                    </div>
+                </li>
+                <li class="nav-item dropdown ml-3">
+                    <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                    DIVISIÓN DE HONOR
+                    </a>
+                    <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+                        <a class="dropdown-item" href="view.php?liga=Mg==&grupo=1&subgrupo=S&jornada=0&sexo=M">División de Honor Masculina - Grupo 1</a>
+						<a class="dropdown-item" href="view.php?liga=Mg==&grupo=2&subgrupo=S&jornada=0&sexo=M">División de Honor Masculina - Grupo 2</a>
+                        <a class="dropdown-item" href="view.php?liga=Mg==&grupo=3&subgrupo=S&jornada=0&sexo=M">División de Honor Masculina - Grupo 3</a>
+						<div class="dropdown-divider"></div>
+						<a class="dropdown-item" href="view.php?liga=Mg==&grupo=1&subgrupo=S&jornada=0&sexo=F">División de Honor Femenina - Grupo 1</a>
+						<a class="dropdown-item" href="view.php?liga=Mg==&grupo=2&subgrupo=S&jornada=0&sexo=F">División de Honor Femenina - Grupo 2</a>
+                        <a class="dropdown-item" href="view.php?liga=Mg==&grupo=3&subgrupo=S&jornada=0&sexo=F">División de Honor Femenina - Grupo 3</a>
+							
+					</div>
+                </li>
+                <li class="nav-item dropdown ml-3">
+                    <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                    1ª DIVISIÓN
+                    </a>
+                    <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+                        <a class="dropdown-item" href="view.php?liga=Mw==&grupo=1&subgrupo=S&jornada=0&sexo=M">Primera División Masculina - Grupo 1</a>
+						<a class="dropdown-item" href="view.php?liga=Mw==&grupo=2&subgrupo=S&jornada=0&sexo=M">Primera División Masculina - Grupo 2</a>
+						<a class="dropdown-item" href="view.php?liga=Mw==&grupo=3&subgrupo=S&jornada=0&sexo=M">Primera División Masculina - Grupo 3</a>
+						<a class="dropdown-item" href="view.php?liga=Mw==&grupo=4&subgrupo=S&jornada=0&sexo=M">Primera División Masculina - Grupo 4</a>
+						<a class="dropdown-item" href="view.php?liga=Mw==&grupo=5&subgrupo=S&jornada=0&sexo=M">Primera División Masculina - Grupo 5</a>
+						<a class="dropdown-item" href="view.php?liga=Mw==&grupo=6&subgrupo=S&jornada=0&sexo=M">Primera División Masculina - Grupo 6</a>
+                        <div class="dropdown-divider"></div>
+						<a class="dropdown-item" href="view.php?liga=Mw==&grupo=1&subgrupo=S&jornada=0&sexo=F">Primera División Femenina - Grupo 1</a>
+						<a class="dropdown-item" href="view.php?liga=Mw==&grupo=2&subgrupo=S&jornada=0&sexo=F">Primera División Femenina - Grupo 2</a>
+						<a class="dropdown-item" href="view.php?liga=Mw==&grupo=3&subgrupo=S&jornada=0&sexo=F">Primera División Femenina - Grupo 3</a>
+						<a class="dropdown-item" href="view.php?liga=Mw==&grupo=4&subgrupo=S&jornada=0&sexo=F">Primera División Femenina - Grupo 4</a>
+						<a class="dropdown-item" href="view.php?liga=Mw==&grupo=5&subgrupo=S&jornada=0&sexo=F">Primera División Femenina - Grupo 5</a>
+						<a class="dropdown-item" href="view.php?liga=Mw==&grupo=6&subgrupo=S&jornada=0&sexo=F">Primera División Femenina - Grupo 6</a>
+					</div>
+                </li>
+                <li class="nav-item dropdown ml-3">
+                    <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                    2ª DIVISIÓN
+                    </a>
+                    <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+                        <a class="dropdown-item" href="view.php?liga=NA==&grupo=1&subgrupo=S&jornada=0&sexo=M">Segunda División Masculina - Grupo 1</a>
+						<a class="dropdown-item" href="view.php?liga=NA==&grupo=2&subgrupo=S&jornada=0&sexo=M">Segunda División Masculina - Grupo 2</a>
+						<a class="dropdown-item" href="view.php?liga=NA==&grupo=3&subgrupo=S&jornada=0&sexo=M">Segunda División Masculina - Grupo 3</a>
+						<a class="dropdown-item" href="view.php?liga=NA==&grupo=4&subgrupo=S&jornada=0&sexo=M">Segunda División Masculina - Grupo 4</a>
+						<a class="dropdown-item" href="view.php?liga=NA==&grupo=5&subgrupo=S&jornada=0&sexo=M">Segunda División Masculina - Grupo 5</a>
+						<a class="dropdown-item" href="view.php?liga=NA==&grupo=6&subgrupo=S&jornada=0&sexo=M">Segunda División Masculina - Grupo 6</a>
+						<a class="dropdown-item" href="view.php?liga=NA==&grupo=7&subgrupo=S&jornada=0&sexo=M">Segunda División Masculina - Grupo 7</a>
+						<a class="dropdown-item" href="view.php?liga=NA==&grupo=8&subgrupo=S&jornada=0&sexo=M">Segunda División Masculina - Grupo 8</a>
+						<a class="dropdown-item" href="view.php?liga=NA==&grupo=9&subgrupo=S&jornada=0&sexo=M">Segunda División Masculina - Grupo 9</a>
+						<a class="dropdown-item" href="view.php?liga=NA==&grupo=10&subgrupo=S&jornada=0&sexo=M">Segunda División Masculina - Grupo 10</a>
+						<a class="dropdown-item" href="view.php?liga=NA==&grupo=11&subgrupo=S&jornada=0&sexo=M">Segunda División Masculina - Grupo 11</a>
+						<a class="dropdown-item" href="view.php?liga=NA==&grupo=12&subgrupo=S&jornada=0&sexo=M">Segunda División Masculina - Grupo 12</a>
+						
+                    </div>    
+                </li> 
+                <li class="nav-item dropdown ml-3">
+                    <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                    OTRAS TEMPORADAS
+                    </a>
+                    <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+                        <a class="dropdown-item" href="\resultados">Temporada Actual</a>
+						<a class='dropdown-item' href='\resultados\2025-2026'>Temporada 2025-2026</a><a class='dropdown-item' href='\resultados\2024-2025'>Temporada 2024-2025</a><a class='dropdown-item' href='\resultados\2023-2024'>Temporada 2023-2024</a><a class='dropdown-item' href='\resultados\2022-2023'>Temporada 2022-2023</a><a class='dropdown-item' href='\resultados\2021-2022'>Temporada 2021-2022</a><a class='dropdown-item' href='\resultados\2020-2021'>Temporada 2020-2021</a><a class='dropdown-item' href='\resultados\2019-2020'>Temporada 2019-2020</a><a class='dropdown-item' href='\resultados\2018-2019'>Temporada 2018-2019</a><a class='dropdown-item' href='\resultados\2017-2018'>Temporada 2017-2018</a>	
+
+						<a class="dropdown-item" href="https://rfetm.es/resultados/2016-2017/" target="_blank">Temporada 2016-2017</a>
+						<a class="dropdown-item" href="https://rfetm.es/resultados/2015-2016/" target="_blank">Temporada 2015-2016</a>
+						<a class="dropdown-item" href="https://rfetm.es/resultados/2014-2015/" target="_blank">Temporada 2014-2015</a>
+						<a class="dropdown-item" href="https://rfetm.es/resultados/2013-2014/" target="_blank">Temporada 2013-2014</a>
+						<a class="dropdown-item" href="https://rfetm.es/resultados/2012-2013/" target="_blank">Temporada 2012-2013</a>						
+						
+                    </div>
+                </li>
+            </ul>
+
+            <ul class="navbar-nav ml-3">
+                <li class="nav-item active">
+                    <a class="nav-link" href="/"><b>Volver a RFETM.ES</b></a>
+                </li>
+            </ul>    
+        </div>
+    </div>
+</nav>
+        <div class="container bg-white">
+                <div class="row">
+	
+                        <div class="col-12 col-md-9 mt-4">
+
+
+								<div class="w-100 mb-3">  
+                    <div class="w-100 d-flex align-items-end" style="background-image: url(/images/cabeceras/resultados.jpg); 
+                                background-size: cover; background-repeat:no-repeat; height: 15vw; max-height:200px; min-height:100px;">
+                        <div class="text-white pb-0 w-100">
+                            <h4 class="d-none d-lg-block titulo-cabecera card-title mb-0 px-3 py-1 w-100"><p>Temporada 2026-2027</p></h4>  
+                            <h5 class="d-block d-lg-none titulo-cabecera card-title mb-0 px-3 py-1 w-100"><p>Temporada 2026-2027</p></h5>                                             
+                        </div>                    
+                    </div>                                                      
+                </div>
+								
+								
+                                <a href="/resultados" class="text-decoration-none text-dark"><h4>Resultados Ligas Nacionales</h4></a>
+                                <div class="section-title-separator secondary mb-4"></div>
+
+                                <div align="center">
+
+                                        										
+								
+
+                                        
+
+                                        <table class='table table-sm' width='95%'>
+                                        <tr>
+                                        <td class='border-0' align='left' valign='top'><a href='index.php'><b>Temporada 2026/2027</b></td><td class='border-0' align='right' valign='top'>
+
+                                                <a href='view.php?op=rk&liga=Mg==&grupo=1&subgrupo=S&jornada=0&sexo=F'><b>Ranking Liga</b></a>
+
+                                                        <br>
+
+                                                        <a href='view.php?op=rk&liga=Mg==&grupo=0&jornada=0&sexo=F'><b>Ranking Categor&iacute;a</b></a></h2></td></tr></table>
+                                        
+
+                                        <h3 style='color: #525252;'>DIVISI&Oacute;N DE HONOR FEMENINA&nbsp;GRUPO 1  - Temporada 2026-2027</h3>
+
+<table class='table table-sm table-striped table-hover'>
+<thead>
+	<tr bgcolor='#434649' style='color:#ffffff; border-bottom: 5px solid #AA1416;'>
+		<th style='text-align:center' width='1px'></th>
+		<th style='text-align:center'>EQUIPO</th>
+		<th class='d-none d-md-table-cell' style='text-align:center'>EJ</th>
+		<th style='text-align:center'>EG</th>
+				<th style='text-align:center'>EP</th>
+		<th style='text-align:center'>PF</th>
+		<th style='text-align:center'>PC</th>
+		<th style='text-align:center'>PTOS.</th>
+	</tr>
+</thead>
+<tbody>
+
+<tr bgcolor='#ffffff' style='color:#000000;'>
+		<td bgcolor='#09A752' style='text-align:center; color:#ffffff;'><b>1</b></td>
+		<td align='left' style='text-decoration: bold;'><b><a href='view.php?eqdat=866&tempo=MTI='>ILLAS CÍES TENIS DE MESA</a></td>
+		<td class='d-none d-md-table-cell' style='text-align:center'>2</td>
+		<td style='text-align:center'>2</td>
+		
+		<td style='text-align:center'>0</td>
+		<td style='text-align:center'>8</td>
+		<td style='text-align:center'>4</td>
+		<td style='text-align:center'><b title='+4'>4</b></td>
+	</tr>
+
+    <tr bgcolor='#ffffff' style='color:#000000;'>
+		<td bgcolor='#09A752' style='text-align:center; color:#ffffff;'><b>2</b></td>
+		<td align='left' style='text-decoration: bold;'><b><a href='view.php?eqdat=20212400&tempo=MTI='>UBU RM TERAN BURGOS</a></td>
+		<td class='d-none d-md-table-cell' style='text-align:center'>2</td>
+		<td style='text-align:center'>2</td>
+		
+		<td style='text-align:center'>0</td>
+		<td style='text-align:center'>8</td>
+		<td style='text-align:center'>5</td>
+		<td style='text-align:center'><b title='+3'>4</b></td>
+	</tr>
+
+    <tr bgcolor='#ffffff' style='color:#000000;'>
+		<td bgcolor='#f7f7f7' style='text-align:center; color:#000000;'><b>3</b></td>
+		<td align='left' style='text-decoration: bold;'><b><a href='view.php?eqdat=14053&tempo=MTI='>LUARCA TENIS DE MESA</a></td>
+		<td class='d-none d-md-table-cell' style='text-align:center'>1</td>
+		<td style='text-align:center'>1</td>
+		
+		<td style='text-align:center'>0</td>
+		<td style='text-align:center'>4</td>
+		<td style='text-align:center'>2</td>
+		<td style='text-align:center'><b title='+2'>2</b></td>
+	</tr>
+
+    <tr bgcolor='#ffffff' style='color:#000000;'>
+		<td bgcolor='#f7f7f7' style='text-align:center; color:#000000;'><b>4</b></td>
+		<td align='left' style='text-decoration: bold;'><b><a href='view.php?eqdat=20222677&tempo=MTI='>MURPROTEC - ALCOBENDAS TM</a></td>
+		<td class='d-none d-md-table-cell' style='text-align:center'>2</td>
+		<td style='text-align:center'>1</td>
+		
+		<td style='text-align:center'>1</td>
+		<td style='text-align:center'>7</td>
+		<td style='text-align:center'>5</td>
+		<td style='text-align:center'><b title='+2'>2</b></td>
+	</tr>
+
+    <tr bgcolor='#ffffff' style='color:#000000;'>
+		<td bgcolor='#f7f7f7' style='text-align:center; color:#000000;'><b>5</b></td>
+		<td align='left' style='text-decoration: bold;'><b><a href='view.php?eqdat=788&tempo=MTI='>CIDADE DE NARON</a></td>
+		<td class='d-none d-md-table-cell' style='text-align:center'>1</td>
+		<td style='text-align:center'>1</td>
+		
+		<td style='text-align:center'>0</td>
+		<td style='text-align:center'>4</td>
+		<td style='text-align:center'>3</td>
+		<td style='text-align:center'><b title='+1'>2</b></td>
+	</tr>
+
+    <tr bgcolor='#ffffff' style='color:#000000;'>
+		<td bgcolor='#f7f7f7' style='text-align:center; color:#000000;'><b>6</b></td>
+		<td align='left' style='text-decoration: bold;'><b><a href='view.php?eqdat=20222605&tempo=MTI='>LA ATALAYA GIJON TENIS DE MESA</a></td>
+		<td class='d-none d-md-table-cell' style='text-align:center'>3</td>
+		<td style='text-align:center'>1</td>
+		
+		<td style='text-align:center'>2</td>
+		<td style='text-align:center'>10</td>
+		<td style='text-align:center'>9</td>
+		<td style='text-align:center'><b title='+1'>2</b></td>
+	</tr>
+
+    <tr bgcolor='#ffffff' style='color:#000000;'>
+		<td bgcolor='#f7f7f7' style='text-align:center; color:#000000;'><b>7</b></td>
+		<td align='left' style='text-decoration: bold;'><b><a href='view.php?eqdat=581&tempo=MTI='>A.D. COLLADO MEDIANO</a></td>
+		<td class='d-none d-md-table-cell' style='text-align:center'>1</td>
+		<td style='text-align:center'>0</td>
+		
+		<td style='text-align:center'>1</td>
+		<td style='text-align:center'>3</td>
+		<td style='text-align:center'>4</td>
+		<td style='text-align:center'><b title='-1'>0</b></td>
+	</tr>
+
+    <tr bgcolor='#ffffff' style='color:#000000;'>
+		<td bgcolor='#f7f7f7' style='text-align:center; color:#000000;'><b>8</b></td>
+		<td align='left' style='text-decoration: bold;'><b><a href='view.php?eqdat=1297&tempo=MTI='>IRUN LEKA ENEA CETD SONIA ETXAZARRETA</a></td>
+		<td class='d-none d-md-table-cell' style='text-align:center'>1</td>
+		<td style='text-align:center'>0</td>
+		
+		<td style='text-align:center'>1</td>
+		<td style='text-align:center'>2</td>
+		<td style='text-align:center'>4</td>
+		<td style='text-align:center'><b title='-2'>0</b></td>
+	</tr>
+
+    <tr bgcolor='#ffffff' style='color:#000000;'>
+		<td bgcolor='#ee4036' style='text-align:center; color:#ffffff;'><b>9</b></td>
+		<td align='left' style='text-decoration: bold;'><b><a href='view.php?eqdat=20201857&tempo=MTI='>CLUB DEL MAR DE SAN AMARO</a></td>
+		<td class='d-none d-md-table-cell' style='text-align:center'>1</td>
+		<td style='text-align:center'>0</td>
+		
+		<td style='text-align:center'>1</td>
+		<td style='text-align:center'>1</td>
+		<td style='text-align:center'>5</td>
+		<td style='text-align:center'><b title='-4'>0</b></td>
+	</tr>
+
+    <tr bgcolor='#ffffff' style='color:#000000;'>
+		<td bgcolor='#ee4036' style='text-align:center; color:#ffffff;'><b>10</b></td>
+		<td align='left' style='text-decoration: bold;'><b><a href='view.php?eqdat=1113&tempo=MTI='>PONTEVEDRA T.M.</a></td>
+		<td class='d-none d-md-table-cell' style='text-align:center'>2</td>
+		<td style='text-align:center'>0</td>
+		
+		<td style='text-align:center'>2</td>
+		<td style='text-align:center'>3</td>
+		<td style='text-align:center'>9</td>
+		<td style='text-align:center'><b title='-6'>0</b></td>
+	</tr>
+
+    
+</tbody>
+
+</table>
+
+<hr><table class='table table-sm' style='color:#cccccc;'>
+            <tr style='background-color: #F3F1F1; color: #000000;'>
+                <td class='hidden-xs hidden-sm' align='center' valign='center' rowspan='2' style='background-color: #F3F1F1;'>
+                    <b><a href='?liga=Mg==&grupo=1&subgrupo=S&jornada=0&sexo=F'>JORNADAS</a></b></td><td align='center'><b><a href='?liga=Mg==&grupo=1&subgrupo=S&jornada=1&sexo=F'>1</a></b></td><td align='center' style='background-color: #434649;'><b><a href='#' class='link_white'>2</a></b></td><td align='center'><b><a href='?liga=Mg==&grupo=1&subgrupo=S&jornada=3&sexo=F'>3</a></b></td><td align='center'><b><a href='?liga=Mg==&grupo=1&subgrupo=S&jornada=4&sexo=F'>4</a></b></td><td align='center'><b><a href='?liga=Mg==&grupo=1&subgrupo=S&jornada=5&sexo=F'>5</a></b></td><td align='center'><b><a href='?liga=Mg==&grupo=1&subgrupo=S&jornada=6&sexo=F'>6</a></b></td><td align='center'><b><a href='?liga=Mg==&grupo=1&subgrupo=S&jornada=7&sexo=F'>7</a></b></td><td align='center'><b><a href='?liga=Mg==&grupo=1&subgrupo=S&jornada=8&sexo=F'>8</a></b></td><td align='center'><b><a href='?liga=Mg==&grupo=1&subgrupo=S&jornada=9&sexo=F'>9</a></b></td><td align='center'><b><a href='?liga=Mg==&grupo=1&subgrupo=S&jornada=10&sexo=F'>10</a></b></td><td align='center'><b><a href='?liga=Mg==&grupo=1&subgrupo=S&jornada=11&sexo=F'>11</a></b></td></tr><tr style='background-color: #F3F1F1; color: #000000;'><td align='center'><b><a href='?liga=Mg==&grupo=1&subgrupo=S&jornada=12&sexo=F'>12</a></b></td><td align='center'><b><a href='?liga=Mg==&grupo=1&subgrupo=S&jornada=13&sexo=F'>13</a></b></td><td align='center'><b><a href='?liga=Mg==&grupo=1&subgrupo=S&jornada=14&sexo=F'>14</a></b></td><td align='center'><b><a href='?liga=Mg==&grupo=1&subgrupo=S&jornada=15&sexo=F'>15</a></b></td><td align='center'><b><a href='?liga=Mg==&grupo=1&subgrupo=S&jornada=16&sexo=F'>16</a></b></td><td align='center'><b><a href='?liga=Mg==&grupo=1&subgrupo=S&jornada=17&sexo=F'>17</a></b></td><td align='center'><b><a href='?liga=Mg==&grupo=1&subgrupo=S&jornada=18&sexo=F'>18</a></b></td><td align='center'><b><a href='?liga=Mg==&grupo=1&subgrupo=S&jornada=19&sexo=F'>19</a></b></td><td align='center'><b><a href='?liga=Mg==&grupo=1&subgrupo=S&jornada=20&sexo=F'>20</a></b></td><td align='center'><b><a href='?liga=Mg==&grupo=1&subgrupo=S&jornada=21&sexo=F'>21</a></b></td><td align='center'><b><a href='?liga=Mg==&grupo=1&subgrupo=S&jornada=22&sexo=F'>22</a></b></td></tr></table><table border='0' class='table table-sm'>
+                    <thead>
+                        <tr style='background-color: #434649; color: #ffffff; border-bottom: 5px solid #AA1416;'>
+                            <th align='center' width='20%'><b></b></th>
+                            <th width='80%' style='text-align: center;'><b><a href='?liga=Mg==&grupo=1&subgrupo=S&jornada=2&sexo=F' class='link_white'>Jornada 2</a></b></th>
+                        </tr>
+                    </thead>
+                  </table><table class='table table-sm' style='color: #FFFFFF; border: #F1F1F0 1px solid;'>
+                        <tr style='vertical-align: middle; background-color: #FFFFFF; color: #000000;'>
+                            <td style='vertical-align: middle; color: #515151;' align='center' width='20%' colspan='2'>03/10/2026<br>17:00</td>
+                            <td style='vertical-align: middle;' align='right' width='35%'><b><a href='?liga=Mg==&grupo=1&subgrupo=S&jornada=0&equipo=581&sexo=F'>A.D. COLLADO MEDIANO</a></b></td>
+                            <td style='vertical-align: middle; font-size: 111%; color: #FFFFFF; border: 7px solid #ffffff; background-color: #434649;' align='center' width='5%'><b>3</b></td>
+                            <td style='vertical-align: middle; font-size: 111%; color: #FFFFFF; border: 7px solid #ffffff; background-color: #434649;' align='center' width='5%'><b>4</b></td>
+                            <td style='vertical-align: middle;' align='left' width='35%'><b><a href='?liga=Mg==&grupo=1&subgrupo=S&jornada=0&equipo=20212400&sexo=F'>UBU RM TERAN BURGOS</a></b></td>
+                            <td width='4%'><a href='https://clubs.rfetm.es/ligas/partido/32471/imprimir/acta' target='_blank'><img src='imag/impresora.png' height='22'></a></td>
+                        </tr><tr><td colspan='7'><table class='table table-bordered' style='border: 1px solid #CECECE;'>
+        <tr style='background-color: #F1F1F1; font-weight: bold; text-align: center;'>
+            <td></td><td class='tdacta'>UBU RM TERAN BURGOS</td>
+            <td></td><td class='tdacta'>A.D. COLLADO MEDIANO</td>
+            <td>J1</td><td>J2</td><td>J3</td><td>J4</td><td>J5</td>
+            <td class='hidden-xs hidden-sm'></td><td class='hidden-xs hidden-sm'></td>
+        </tr><tr style='border: 0px solid #CECECE;'>
+            <td style='vertical-align: middle; text-align: center;'><b>A</b></td>
+            <td width='27%' class='tdacta'><b>Lic:</b> 33469<br><a href='view.php?jugador=33469&tempo=MTI='><b>HASEK MENDEZ, ESTHER</b></a></td>
+            <td style='vertical-align: middle; text-align: center;'><b>Y</b></td>
+            <td width='27%' class='tdacta'><b>Lic:</b> 36057<br><a href='view.php?jugador=36057&tempo=MTI='><b>BRITO PEÑA, EVA MICHELLE</b></a></td>
+            <td style='vertical-align: middle; text-align: center;' width='6%'>7-11</td><td style='vertical-align: middle; text-align: center;' width='6%'>8-11</td><td style='vertical-align: middle; text-align: center;' width='6%'>11-3</td><td style='vertical-align: middle; text-align: center;' width='6%'>2-11</td><td style='vertical-align: middle; text-align: center;' width='6%'></td>
+            <td style='vertical-align: middle; text-align: center;' class='hidden-xs hidden-sm' width='8%'>
+                <b><span style='color: #FF8000;'>1</span><span style='color: #000000;'> - </span><span style='color: #21610B;'>3</span></b>
+            </td>
+            <td style='vertical-align: middle; text-align: center;' class='hidden-xs hidden-sm' width='8%'><b>0 - 1</b></td>
+        </tr><tr style='border: 0px solid #CECECE;'>
+            <td style='vertical-align: middle; text-align: center;'><b>B</b></td>
+            <td width='27%' class='tdacta'><b>Lic:</b> 30900<br><a href='view.php?jugador=30900&tempo=MTI='><b>MENDEZ ALONSO, MARIA</b></a></td>
+            <td style='vertical-align: middle; text-align: center;'><b>X</b></td>
+            <td width='27%' class='tdacta'><b>Lic:</b> 20091<br><a href='view.php?jugador=20091&tempo=MTI='><b>DE LA MATA HERREROS, ANA</b></a></td>
+            <td style='vertical-align: middle; text-align: center;' width='6%'>8-11</td><td style='vertical-align: middle; text-align: center;' width='6%'>3-11</td><td style='vertical-align: middle; text-align: center;' width='6%'>9-11</td><td style='vertical-align: middle; text-align: center;' width='6%'></td><td style='vertical-align: middle; text-align: center;' width='6%'></td>
+            <td style='vertical-align: middle; text-align: center;' class='hidden-xs hidden-sm' width='8%'>
+                <b><span style='color: #FF8000;'>0</span><span style='color: #000000;'> - </span><span style='color: #21610B;'>3</span></b>
+            </td>
+            <td style='vertical-align: middle; text-align: center;' class='hidden-xs hidden-sm' width='8%'><b>0 - 2</b></td>
+        </tr><tr style='border: 0px solid #CECECE;'>
+            <td style='vertical-align: middle; text-align: center;'><b>C</b></td>
+            <td width='27%' class='tdacta'><b>Lic:</b> 38299<br><a href='view.php?jugador=38299&tempo=MTI='><b>MARCOS MATE, ELVIRA</b></a></td>
+            <td style='vertical-align: middle; text-align: center;'><b>Z</b></td>
+            <td width='27%' class='tdacta'><b>Lic:</b> 29258<br><a href='view.php?jugador=29258&tempo=MTI='><b>TRIANA SANCHEZ, AMALIA</b></a></td>
+            <td style='vertical-align: middle; text-align: center;' width='6%'>11-8</td><td style='vertical-align: middle; text-align: center;' width='6%'>4-11</td><td style='vertical-align: middle; text-align: center;' width='6%'>11-7</td><td style='vertical-align: middle; text-align: center;' width='6%'>8-11</td><td style='vertical-align: middle; text-align: center;' width='6%'>11-8</td>
+            <td style='vertical-align: middle; text-align: center;' class='hidden-xs hidden-sm' width='8%'>
+                <b><span style='color: #21610B;'>3</span><span style='color: #000000;'> - </span><span style='color: #FF8000;'>2</span></b>
+            </td>
+            <td style='vertical-align: middle; text-align: center;' class='hidden-xs hidden-sm' width='8%'><b>1 - 2</b></td>
+        </tr><tr style='border: 0px solid #CECECE;'>
+            <td style='vertical-align: middle; text-align: center;'><b>A</b></td>
+            <td width='27%' class='tdacta'><b>Lic:</b> 33469<br><a href='view.php?jugador=33469&tempo=MTI='><b>HASEK MENDEZ, ESTHER</b></a></td>
+            <td style='vertical-align: middle; text-align: center;'><b>X</b></td>
+            <td width='27%' class='tdacta'><b>Lic:</b> 20091<br><a href='view.php?jugador=20091&tempo=MTI='><b>DE LA MATA HERREROS, ANA</b></a></td>
+            <td style='vertical-align: middle; text-align: center;' width='6%'>5-11</td><td style='vertical-align: middle; text-align: center;' width='6%'>11-6</td><td style='vertical-align: middle; text-align: center;' width='6%'>11-9</td><td style='vertical-align: middle; text-align: center;' width='6%'>11-6</td><td style='vertical-align: middle; text-align: center;' width='6%'></td>
+            <td style='vertical-align: middle; text-align: center;' class='hidden-xs hidden-sm' width='8%'>
+                <b><span style='color: #21610B;'>3</span><span style='color: #000000;'> - </span><span style='color: #FF8000;'>1</span></b>
+            </td>
+            <td style='vertical-align: middle; text-align: center;' class='hidden-xs hidden-sm' width='8%'><b>2 - 2</b></td>
+        </tr><tr style='border: 0px solid #CECECE;'>
+            <td style='vertical-align: middle; text-align: center;'><b>C</b></td>
+            <td width='27%' class='tdacta'><b>Lic:</b> 38299<br><a href='view.php?jugador=38299&tempo=MTI='><b>MARCOS MATE, ELVIRA</b></a></td>
+            <td style='vertical-align: middle; text-align: center;'><b>Y</b></td>
+            <td width='27%' class='tdacta'><b>Lic:</b> 36057<br><a href='view.php?jugador=36057&tempo=MTI='><b>BRITO PEÑA, EVA MICHELLE</b></a></td>
+            <td style='vertical-align: middle; text-align: center;' width='6%'>9-11</td><td style='vertical-align: middle; text-align: center;' width='6%'>3-11</td><td style='vertical-align: middle; text-align: center;' width='6%'>7-11</td><td style='vertical-align: middle; text-align: center;' width='6%'></td><td style='vertical-align: middle; text-align: center;' width='6%'></td>
+            <td style='vertical-align: middle; text-align: center;' class='hidden-xs hidden-sm' width='8%'>
+                <b><span style='color: #FF8000;'>0</span><span style='color: #000000;'> - </span><span style='color: #21610B;'>3</span></b>
+            </td>
+            <td style='vertical-align: middle; text-align: center;' class='hidden-xs hidden-sm' width='8%'><b>2 - 3</b></td>
+        </tr><tr style='border: 0px solid #CECECE;'>
+            <td style='vertical-align: middle; text-align: center;'><b>B</b></td>
+            <td width='27%' class='tdacta'><b>Lic:</b> 30900<br><a href='view.php?jugador=30900&tempo=MTI='><b>MENDEZ ALONSO, MARIA</b></a></td>
+            <td style='vertical-align: middle; text-align: center;'><b>Z</b></td>
+            <td width='27%' class='tdacta'><b>Lic:</b> 29258<br><a href='view.php?jugador=29258&tempo=MTI='><b>TRIANA SANCHEZ, AMALIA</b></a></td>
+            <td style='vertical-align: middle; text-align: center;' width='6%'>11-9</td><td style='vertical-align: middle; text-align: center;' width='6%'>11-9</td><td style='vertical-align: middle; text-align: center;' width='6%'>8-11</td><td style='vertical-align: middle; text-align: center;' width='6%'>11-9</td><td style='vertical-align: middle; text-align: center;' width='6%'></td>
+            <td style='vertical-align: middle; text-align: center;' class='hidden-xs hidden-sm' width='8%'>
+                <b><span style='color: #21610B;'>3</span><span style='color: #000000;'> - </span><span style='color: #FF8000;'>1</span></b>
+            </td>
+            <td style='vertical-align: middle; text-align: center;' class='hidden-xs hidden-sm' width='8%'><b>3 - 3</b></td>
+        </tr><tr style='border: 0px solid #CECECE;'>
+            <td style='vertical-align: middle; text-align: center;'><b>D</b></td>
+            <td width='27%' class='tdacta'><a href='view.php?jugador=33469&tempo=MTI='><b>HASEK MENDEZ, ESTHER</b></a><br><a href='#30900#'><b>MENDEZ ALONSO, MARIA</b></a></td>
+            <td style='vertical-align: middle; text-align: center;'><b>D</b></td>
+            <td width='27%' class='tdacta'><a href='view.php?jugador=36057&tempo=MTI='><b>BRITO PEÑA, EVA MICHELLE</b></a><br><a href='#20091#'><b>DE LA MATA HERREROS, ANA</b></a></td>
+            <td style='vertical-align: middle; text-align: center;' width='6%'>11-6</td><td style='vertical-align: middle; text-align: center;' width='6%'>12-10</td><td style='vertical-align: middle; text-align: center;' width='6%'>9-11</td><td style='vertical-align: middle; text-align: center;' width='6%'>11-5</td><td style='vertical-align: middle; text-align: center;' width='6%'></td>
+            <td style='vertical-align: middle; text-align: center;' class='hidden-xs hidden-sm' width='8%'>
+                <b><span style='color: #21610B;'>3</span><span style='color: #000000;'> - </span><span style='color: #FF8000;'>1</span></b>
+            </td>
+            <td style='vertical-align: middle; text-align: center;' class='hidden-xs hidden-sm' width='8%'><b>4 - 3</b></td>
+        </tr><tr><td colspan='4'></td><td colspan='2' style='text-align: center; font-size: 90%;'><b>Juegos:<br></b>13 / 14</td>
+              <td colspan='2' style='text-align: center; font-size: 90%;'><b>Puntos<br></b>234 / 249</td>
+              <td></td><td colspan='2' class='hidden-xs hidden-sm'></td>
+        </tr>
+    </table></td></tr><tr style='background-color: #FFFFFF;'><td colspan='7' style='color: #515151;'><span style='color: #000000;'><b>Lugar: </b>POLIDEPORTIVO EDUARDO GUILLEN - Collado Mediano (Madrid)<br><b>&Aacute;rbitro: </b>DAVID GONZALEZ RUBIO</span></td></tr></table><table class='table table-sm' style='color: #FFFFFF; border: #F1F1F0 1px solid;'>
+                        <tr style='vertical-align: middle; background-color: #FFFFFF; color: #000000;'>
+                            <td style='vertical-align: middle; color: #515151;' align='center' width='20%' colspan='2'>03/10/2026<br>17:00</td>
+                            <td style='vertical-align: middle;' align='right' width='35%'><b><a href='?liga=Mg==&grupo=1&subgrupo=S&jornada=0&equipo=20201857&sexo=F'>CLUB DEL MAR DE SAN AMARO</a></b></td>
+                            <td style='vertical-align: middle; font-size: 111%; color: #FFFFFF; border: 7px solid #ffffff; background-color: #434649;' align='center' width='5%'><b>1</b></td>
+                            <td style='vertical-align: middle; font-size: 111%; color: #FFFFFF; border: 7px solid #ffffff; background-color: #434649;' align='center' width='5%'><b>5</b></td>
+                            <td style='vertical-align: middle;' align='left' width='35%'><b><a href='?liga=Mg==&grupo=1&subgrupo=S&jornada=0&equipo=20222605&sexo=F'>LA ATALAYA GIJON TENIS DE MESA</a></b></td>
+                            <td width='4%'><a href='https://clubs.rfetm.es/ligas/partido/32470/imprimir/acta' target='_blank'><img src='imag/impresora.png' height='22'></a></td>
+                        </tr><tr><td colspan='7'><table class='table table-bordered' style='border: 1px solid #CECECE;'>
+        <tr style='background-color: #F1F1F1; font-weight: bold; text-align: center;'>
+            <td></td><td class='tdacta'>CLUB DEL MAR DE SAN AMARO</td>
+            <td></td><td class='tdacta'>LA ATALAYA GIJON TENIS DE MESA</td>
+            <td>J1</td><td>J2</td><td>J3</td><td>J4</td><td>J5</td>
+            <td class='hidden-xs hidden-sm'></td><td class='hidden-xs hidden-sm'></td>
+        </tr><tr style='border: 0px solid #CECECE;'>
+            <td style='vertical-align: middle; text-align: center;'><b>A</b></td>
+            <td width='27%' class='tdacta'><b>Lic:</b> 22331<br><a href='view.php?jugador=22331&tempo=MTI='><b>GARCIA MARTINEZ, LAURA</b></a></td>
+            <td style='vertical-align: middle; text-align: center;'><b>Y</b></td>
+            <td width='27%' class='tdacta'><b>Lic:</b> 20849<br><a href='view.php?jugador=20849&tempo=MTI='><b>SANCHEZ AGÜERA, CARLA</b></a></td>
+            <td style='vertical-align: middle; text-align: center;' width='6%'>11-8</td><td style='vertical-align: middle; text-align: center;' width='6%'>11-4</td><td style='vertical-align: middle; text-align: center;' width='6%'>4-11</td><td style='vertical-align: middle; text-align: center;' width='6%'>7-11</td><td style='vertical-align: middle; text-align: center;' width='6%'>3-11</td>
+            <td style='vertical-align: middle; text-align: center;' class='hidden-xs hidden-sm' width='8%'>
+                <b><span style='color: #FF8000;'>2</span><span style='color: #000000;'> - </span><span style='color: #21610B;'>3</span></b>
+            </td>
+            <td style='vertical-align: middle; text-align: center;' class='hidden-xs hidden-sm' width='8%'><b>0 - 1</b></td>
+        </tr><tr style='border: 0px solid #CECECE;'>
+            <td style='vertical-align: middle; text-align: center;'><b>B</b></td>
+            <td width='27%' class='tdacta'><b>Lic:</b> 2028<br><a href='view.php?jugador=2028&tempo=MTI='><b>TERUEL SANJURJO, ISABEL</b></a></td>
+            <td style='vertical-align: middle; text-align: center;'><b>X</b></td>
+            <td width='27%' class='tdacta'><b>Lic:</b> 48272<br><a href='view.php?jugador=48272&tempo=MTI='><b>ARANEDA GUBELIN, FERNANDA EILEEN</b></a></td>
+            <td style='vertical-align: middle; text-align: center;' width='6%'>8-11</td><td style='vertical-align: middle; text-align: center;' width='6%'>6-11</td><td style='vertical-align: middle; text-align: center;' width='6%'>7-11</td><td style='vertical-align: middle; text-align: center;' width='6%'></td><td style='vertical-align: middle; text-align: center;' width='6%'></td>
+            <td style='vertical-align: middle; text-align: center;' class='hidden-xs hidden-sm' width='8%'>
+                <b><span style='color: #FF8000;'>0</span><span style='color: #000000;'> - </span><span style='color: #21610B;'>3</span></b>
+            </td>
+            <td style='vertical-align: middle; text-align: center;' class='hidden-xs hidden-sm' width='8%'><b>0 - 2</b></td>
+        </tr><tr style='border: 0px solid #CECECE;'>
+            <td style='vertical-align: middle; text-align: center;'><b>C</b></td>
+            <td width='27%' class='tdacta'><b>Lic:</b> 49482<br><a href='view.php?jugador=49482&tempo=MTI='><b>MARIZ MEIRELES PINA, ANA GABRIELA</b></a></td>
+            <td style='vertical-align: middle; text-align: center;'><b>Z</b></td>
+            <td width='27%' class='tdacta'><b>Lic:</b> 35258<br><a href='view.php?jugador=35258&tempo=MTI='><b>URIA SANZ, LOLA</b></a></td>
+            <td style='vertical-align: middle; text-align: center;' width='6%'>12-10</td><td style='vertical-align: middle; text-align: center;' width='6%'>8-11</td><td style='vertical-align: middle; text-align: center;' width='6%'>5-11</td><td style='vertical-align: middle; text-align: center;' width='6%'>11-9</td><td style='vertical-align: middle; text-align: center;' width='6%'>7-11</td>
+            <td style='vertical-align: middle; text-align: center;' class='hidden-xs hidden-sm' width='8%'>
+                <b><span style='color: #FF8000;'>2</span><span style='color: #000000;'> - </span><span style='color: #21610B;'>3</span></b>
+            </td>
+            <td style='vertical-align: middle; text-align: center;' class='hidden-xs hidden-sm' width='8%'><b>0 - 3</b></td>
+        </tr><tr style='border: 0px solid #CECECE;'>
+            <td style='vertical-align: middle; text-align: center;'><b>A</b></td>
+            <td width='27%' class='tdacta'><b>Lic:</b> 22331<br><a href='view.php?jugador=22331&tempo=MTI='><b>GARCIA MARTINEZ, LAURA</b></a></td>
+            <td style='vertical-align: middle; text-align: center;'><b>X</b></td>
+            <td width='27%' class='tdacta'><b>Lic:</b> 48272<br><a href='view.php?jugador=48272&tempo=MTI='><b>ARANEDA GUBELIN, FERNANDA EILEEN</b></a></td>
+            <td style='vertical-align: middle; text-align: center;' width='6%'>6-11</td><td style='vertical-align: middle; text-align: center;' width='6%'>3-11</td><td style='vertical-align: middle; text-align: center;' width='6%'>5-11</td><td style='vertical-align: middle; text-align: center;' width='6%'></td><td style='vertical-align: middle; text-align: center;' width='6%'></td>
+            <td style='vertical-align: middle; text-align: center;' class='hidden-xs hidden-sm' width='8%'>
+                <b><span style='color: #FF8000;'>0</span><span style='color: #000000;'> - </span><span style='color: #21610B;'>3</span></b>
+            </td>
+            <td style='vertical-align: middle; text-align: center;' class='hidden-xs hidden-sm' width='8%'><b>0 - 4</b></td>
+        </tr><tr style='border: 0px solid #CECECE;'>
+            <td style='vertical-align: middle; text-align: center;'><b>C</b></td>
+            <td width='27%' class='tdacta'><b>Lic:</b> 49482<br><a href='view.php?jugador=49482&tempo=MTI='><b>MARIZ MEIRELES PINA, ANA GABRIELA</b></a></td>
+            <td style='vertical-align: middle; text-align: center;'><b>Y</b></td>
+            <td width='27%' class='tdacta'><b>Lic:</b> 35259<br><a href='view.php?jugador=35259&tempo=MTI='><b>URIA SANZ, MARIA</b></a></td>
+            <td style='vertical-align: middle; text-align: center;' width='6%'>11-5</td><td style='vertical-align: middle; text-align: center;' width='6%'>11-6</td><td style='vertical-align: middle; text-align: center;' width='6%'>11-3</td><td style='vertical-align: middle; text-align: center;' width='6%'></td><td style='vertical-align: middle; text-align: center;' width='6%'></td>
+            <td style='vertical-align: middle; text-align: center;' class='hidden-xs hidden-sm' width='8%'>
+                <b><span style='color: #21610B;'>3</span><span style='color: #000000;'> - </span><span style='color: #FF8000;'>0</span></b>
+            </td>
+            <td style='vertical-align: middle; text-align: center;' class='hidden-xs hidden-sm' width='8%'><b>1 - 4</b></td>
+        </tr><tr style='border: 0px solid #CECECE;'>
+            <td style='vertical-align: middle; text-align: center;'><b>B</b></td>
+            <td width='27%' class='tdacta'><b>Lic:</b> 2028<br><a href='view.php?jugador=2028&tempo=MTI='><b>TERUEL SANJURJO, ISABEL</b></a></td>
+            <td style='vertical-align: middle; text-align: center;'><b>Z</b></td>
+            <td width='27%' class='tdacta'><b>Lic:</b> 35258<br><a href='view.php?jugador=35258&tempo=MTI='><b>URIA SANZ, LOLA</b></a></td>
+            <td style='vertical-align: middle; text-align: center;' width='6%'>6-11</td><td style='vertical-align: middle; text-align: center;' width='6%'>5-11</td><td style='vertical-align: middle; text-align: center;' width='6%'>18-16</td><td style='vertical-align: middle; text-align: center;' width='6%'>9-11</td><td style='vertical-align: middle; text-align: center;' width='6%'></td>
+            <td style='vertical-align: middle; text-align: center;' class='hidden-xs hidden-sm' width='8%'>
+                <b><span style='color: #FF8000;'>1</span><span style='color: #000000;'> - </span><span style='color: #21610B;'>3</span></b>
+            </td>
+            <td style='vertical-align: middle; text-align: center;' class='hidden-xs hidden-sm' width='8%'><b>1 - 5</b></td>
+        </tr><tr><td colspan='4'></td><td colspan='2' style='text-align: center; font-size: 90%;'><b>Juegos:<br></b>8 / 15</td>
+              <td colspan='2' style='text-align: center; font-size: 90%;'><b>Puntos<br></b>185 / 226</td>
+              <td></td><td colspan='2' class='hidden-xs hidden-sm'></td>
+        </tr>
+    </table></td></tr><tr style='background-color: #FFFFFF;'><td colspan='7' style='color: #515151;'><span style='color: #000000;'><b>Lugar: </b>CLUB DEL MAR DE SAN AMARO - Coruña (A) (A Coruña)<br><b>&Aacute;rbitro: </b>CONCEPCION LOPEZ VAZQUEZ</span></td></tr></table><table class='table table-sm' style='color: #FFFFFF; border: #F1F1F0 1px solid;'>
+                        <tr style='vertical-align: middle; background-color: #FFFFFF; color: #000000;'>
+                            <td style='vertical-align: middle; color: #515151;' align='center' width='20%' colspan='2'>03/10/2026<br>17:30</td>
+                            <td style='vertical-align: middle;' align='right' width='35%'><b><a href='?liga=Mg==&grupo=1&subgrupo=S&jornada=0&equipo=866&sexo=F'>ILLAS CÍES TENIS DE MESA</a></b></td>
+                            <td style='vertical-align: middle; font-size: 111%; color: #FFFFFF; border: 7px solid #ffffff; background-color: #434649;' align='center' width='5%'><b>4</b></td>
+                            <td style='vertical-align: middle; font-size: 111%; color: #FFFFFF; border: 7px solid #ffffff; background-color: #434649;' align='center' width='5%'><b>2</b></td>
+                            <td style='vertical-align: middle;' align='left' width='35%'><b><a href='?liga=Mg==&grupo=1&subgrupo=S&jornada=0&equipo=20222677&sexo=F'>MURPROTEC - ALCOBENDAS TM</a></b></td>
+                            <td width='4%'><a href='https://clubs.rfetm.es/ligas/partido/32472/imprimir/acta' target='_blank'><img src='imag/impresora.png' height='22'></a></td>
+                        </tr><tr><td colspan='7'><table class='table table-bordered' style='border: 1px solid #CECECE;'>
+        <tr style='background-color: #F1F1F1; font-weight: bold; text-align: center;'>
+            <td></td><td class='tdacta'>MURPROTEC - ALCOBENDAS TM</td>
+            <td></td><td class='tdacta'>ILLAS CÍES TENIS DE MESA</td>
+            <td>J1</td><td>J2</td><td>J3</td><td>J4</td><td>J5</td>
+            <td class='hidden-xs hidden-sm'></td><td class='hidden-xs hidden-sm'></td>
+        </tr><tr style='border: 0px solid #CECECE;'>
+            <td style='vertical-align: middle; text-align: center;'><b>A</b></td>
+            <td width='27%' class='tdacta'><b>Lic:</b> 4855<br><a href='view.php?jugador=4855&tempo=MTI='><b>CHEN CHEN, FANG NING</b></a></td>
+            <td style='vertical-align: middle; text-align: center;'><b>Y</b></td>
+            <td width='27%' class='tdacta'><b>Lic:</b> 27248<br><a href='view.php?jugador=27248&tempo=MTI='><b>LEBEDEVA , VIKTORIIA</b></a></td>
+            <td style='vertical-align: middle; text-align: center;' width='6%'>11-7</td><td style='vertical-align: middle; text-align: center;' width='6%'>11-5</td><td style='vertical-align: middle; text-align: center;' width='6%'>11-5</td><td style='vertical-align: middle; text-align: center;' width='6%'></td><td style='vertical-align: middle; text-align: center;' width='6%'></td>
+            <td style='vertical-align: middle; text-align: center;' class='hidden-xs hidden-sm' width='8%'>
+                <b><span style='color: #21610B;'>3</span><span style='color: #000000;'> - </span><span style='color: #FF8000;'>0</span></b>
+            </td>
+            <td style='vertical-align: middle; text-align: center;' class='hidden-xs hidden-sm' width='8%'><b>1 - 0</b></td>
+        </tr><tr style='border: 0px solid #CECECE;'>
+            <td style='vertical-align: middle; text-align: center;'><b>B</b></td>
+            <td width='27%' class='tdacta'><b>Lic:</b> 33492<br><a href='view.php?jugador=33492&tempo=MTI='><b>MARCOS BEJAR, CHLOE</b></a></td>
+            <td style='vertical-align: middle; text-align: center;'><b>X</b></td>
+            <td width='27%' class='tdacta'><b>Lic:</b> 34289<br><a href='view.php?jugador=34289&tempo=MTI='><b>CARRASCO VIEITO, TERESA</b></a></td>
+            <td style='vertical-align: middle; text-align: center;' width='6%'>11-3</td><td style='vertical-align: middle; text-align: center;' width='6%'>10-12</td><td style='vertical-align: middle; text-align: center;' width='6%'>6-11</td><td style='vertical-align: middle; text-align: center;' width='6%'>7-11</td><td style='vertical-align: middle; text-align: center;' width='6%'></td>
+            <td style='vertical-align: middle; text-align: center;' class='hidden-xs hidden-sm' width='8%'>
+                <b><span style='color: #FF8000;'>1</span><span style='color: #000000;'> - </span><span style='color: #21610B;'>3</span></b>
+            </td>
+            <td style='vertical-align: middle; text-align: center;' class='hidden-xs hidden-sm' width='8%'><b>1 - 1</b></td>
+        </tr><tr style='border: 0px solid #CECECE;'>
+            <td style='vertical-align: middle; text-align: center;'><b>C</b></td>
+            <td width='27%' class='tdacta'><b>Lic:</b> 38506<br><a href='view.php?jugador=38506&tempo=MTI='><b>ECHEVERRI OCAMPO, MANUELA</b></a></td>
+            <td style='vertical-align: middle; text-align: center;'><b>Z</b></td>
+            <td width='27%' class='tdacta'><b>Lic:</b> 18412<br><a href='view.php?jugador=18412&tempo=MTI='><b>PINTOS  BARREIRO, LUISA</b></a></td>
+            <td style='vertical-align: middle; text-align: center;' width='6%'>11-13</td><td style='vertical-align: middle; text-align: center;' width='6%'>6-11</td><td style='vertical-align: middle; text-align: center;' width='6%'>11-13</td><td style='vertical-align: middle; text-align: center;' width='6%'></td><td style='vertical-align: middle; text-align: center;' width='6%'></td>
+            <td style='vertical-align: middle; text-align: center;' class='hidden-xs hidden-sm' width='8%'>
+                <b><span style='color: #FF8000;'>0</span><span style='color: #000000;'> - </span><span style='color: #21610B;'>3</span></b>
+            </td>
+            <td style='vertical-align: middle; text-align: center;' class='hidden-xs hidden-sm' width='8%'><b>1 - 2</b></td>
+        </tr><tr style='border: 0px solid #CECECE;'>
+            <td style='vertical-align: middle; text-align: center;'><b>A</b></td>
+            <td width='27%' class='tdacta'><b>Lic:</b> 4855<br><a href='view.php?jugador=4855&tempo=MTI='><b>CHEN CHEN, FANG NING</b></a></td>
+            <td style='vertical-align: middle; text-align: center;'><b>X</b></td>
+            <td width='27%' class='tdacta'><b>Lic:</b> 34289<br><a href='view.php?jugador=34289&tempo=MTI='><b>CARRASCO VIEITO, TERESA</b></a></td>
+            <td style='vertical-align: middle; text-align: center;' width='6%'>12-10</td><td style='vertical-align: middle; text-align: center;' width='6%'>9-11</td><td style='vertical-align: middle; text-align: center;' width='6%'>7-11</td><td style='vertical-align: middle; text-align: center;' width='6%'>11-8</td><td style='vertical-align: middle; text-align: center;' width='6%'>11-7</td>
+            <td style='vertical-align: middle; text-align: center;' class='hidden-xs hidden-sm' width='8%'>
+                <b><span style='color: #21610B;'>3</span><span style='color: #000000;'> - </span><span style='color: #FF8000;'>2</span></b>
+            </td>
+            <td style='vertical-align: middle; text-align: center;' class='hidden-xs hidden-sm' width='8%'><b>2 - 2</b></td>
+        </tr><tr style='border: 0px solid #CECECE;'>
+            <td style='vertical-align: middle; text-align: center;'><b>C</b></td>
+            <td width='27%' class='tdacta'><b>Lic:</b> 38506<br><a href='view.php?jugador=38506&tempo=MTI='><b>ECHEVERRI OCAMPO, MANUELA</b></a></td>
+            <td style='vertical-align: middle; text-align: center;'><b>Y</b></td>
+            <td width='27%' class='tdacta'><b>Lic:</b> 27248<br><a href='view.php?jugador=27248&tempo=MTI='><b>LEBEDEVA , VIKTORIIA</b></a></td>
+            <td style='vertical-align: middle; text-align: center;' width='6%'>14-16</td><td style='vertical-align: middle; text-align: center;' width='6%'>12-14</td><td style='vertical-align: middle; text-align: center;' width='6%'>10-12</td><td style='vertical-align: middle; text-align: center;' width='6%'></td><td style='vertical-align: middle; text-align: center;' width='6%'></td>
+            <td style='vertical-align: middle; text-align: center;' class='hidden-xs hidden-sm' width='8%'>
+                <b><span style='color: #FF8000;'>0</span><span style='color: #000000;'> - </span><span style='color: #21610B;'>3</span></b>
+            </td>
+            <td style='vertical-align: middle; text-align: center;' class='hidden-xs hidden-sm' width='8%'><b>2 - 3</b></td>
+        </tr><tr style='border: 0px solid #CECECE;'>
+            <td style='vertical-align: middle; text-align: center;'><b>B</b></td>
+            <td width='27%' class='tdacta'><b>Lic:</b> 33492<br><a href='view.php?jugador=33492&tempo=MTI='><b>MARCOS BEJAR, CHLOE</b></a></td>
+            <td style='vertical-align: middle; text-align: center;'><b>Z</b></td>
+            <td width='27%' class='tdacta'><b>Lic:</b> 18412<br><a href='view.php?jugador=18412&tempo=MTI='><b>PINTOS  BARREIRO, LUISA</b></a></td>
+            <td style='vertical-align: middle; text-align: center;' width='6%'>9-11</td><td style='vertical-align: middle; text-align: center;' width='6%'>5-11</td><td style='vertical-align: middle; text-align: center;' width='6%'>5-11</td><td style='vertical-align: middle; text-align: center;' width='6%'></td><td style='vertical-align: middle; text-align: center;' width='6%'></td>
+            <td style='vertical-align: middle; text-align: center;' class='hidden-xs hidden-sm' width='8%'>
+                <b><span style='color: #FF8000;'>0</span><span style='color: #000000;'> - </span><span style='color: #21610B;'>3</span></b>
+            </td>
+            <td style='vertical-align: middle; text-align: center;' class='hidden-xs hidden-sm' width='8%'><b>2 - 4</b></td>
+        </tr><tr><td colspan='4'></td><td colspan='2' style='text-align: center; font-size: 90%;'><b>Juegos:<br></b>7 / 14</td>
+              <td colspan='2' style='text-align: center; font-size: 90%;'><b>Puntos<br></b>200 / 213</td>
+              <td></td><td colspan='2' class='hidden-xs hidden-sm'></td>
+        </tr>
+    </table></td></tr><tr style='background-color: #FFFFFF;'><td colspan='7' style='color: #515151;'><span style='color: #000000;'><b>Lugar: </b>PABELLÓN MUNICIPLA DE ROMIL - Vigo (Pontevedra)<br><b>&Aacute;rbitro: </b>MONICA GARCIA LOBATO</span></td></tr></table><table class='table table-sm' style='color: #FFFFFF; border: #F1F1F0 1px solid;'>
+                        <tr style='vertical-align: middle; background-color: #FFFFFF; color: #000000;'>
+                            <td style='vertical-align: middle; color: #515151;' align='center' width='20%' colspan='2'>04/10/2026<br>10:00</td>
+                            <td style='vertical-align: middle;' align='right' width='35%'><b><a href='?liga=Mg==&grupo=1&subgrupo=S&jornada=0&equipo=788&sexo=F'>CIDADE DE NARON</a></b></td>
+                            <td style='vertical-align: middle; font-size: 111%; color: #FFFFFF; border: 7px solid #ffffff; background-color: #434649;' align='center' width='5%'><b>4</b></td>
+                            <td style='vertical-align: middle; font-size: 111%; color: #FFFFFF; border: 7px solid #ffffff; background-color: #434649;' align='center' width='5%'><b>3</b></td>
+                            <td style='vertical-align: middle;' align='left' width='35%'><b><a href='?liga=Mg==&grupo=1&subgrupo=S&jornada=0&equipo=20222605&sexo=F'>LA ATALAYA GIJON TENIS DE MESA</a></b></td>
+                            <td width='4%'><a href='https://clubs.rfetm.es/ligas/partido/32473/imprimir/acta' target='_blank'><img src='imag/impresora.png' height='22'></a></td>
+                        </tr><tr><td colspan='7'><table class='table table-bordered' style='border: 1px solid #CECECE;'>
+        <tr style='background-color: #F1F1F1; font-weight: bold; text-align: center;'>
+            <td></td><td class='tdacta'>CIDADE DE NARON</td>
+            <td></td><td class='tdacta'>LA ATALAYA GIJON TENIS DE MESA</td>
+            <td>J1</td><td>J2</td><td>J3</td><td>J4</td><td>J5</td>
+            <td class='hidden-xs hidden-sm'></td><td class='hidden-xs hidden-sm'></td>
+        </tr><tr style='border: 0px solid #CECECE;'>
+            <td style='vertical-align: middle; text-align: center;'><b>A</b></td>
+            <td width='27%' class='tdacta'><b>Lic:</b> 27808<br><a href='view.php?jugador=27808&tempo=MTI='><b>SAURA GOMEZ, LUCIA</b></a></td>
+            <td style='vertical-align: middle; text-align: center;'><b>Y</b></td>
+            <td width='27%' class='tdacta'><b>Lic:</b> 35258<br><a href='view.php?jugador=35258&tempo=MTI='><b>URIA SANZ, LOLA</b></a></td>
+            <td style='vertical-align: middle; text-align: center;' width='6%'>11-13</td><td style='vertical-align: middle; text-align: center;' width='6%'>7-11</td><td style='vertical-align: middle; text-align: center;' width='6%'>11-7</td><td style='vertical-align: middle; text-align: center;' width='6%'>9-11</td><td style='vertical-align: middle; text-align: center;' width='6%'></td>
+            <td style='vertical-align: middle; text-align: center;' class='hidden-xs hidden-sm' width='8%'>
+                <b><span style='color: #FF8000;'>1</span><span style='color: #000000;'> - </span><span style='color: #21610B;'>3</span></b>
+            </td>
+            <td style='vertical-align: middle; text-align: center;' class='hidden-xs hidden-sm' width='8%'><b>0 - 1</b></td>
+        </tr><tr style='border: 0px solid #CECECE;'>
+            <td style='vertical-align: middle; text-align: center;'><b>B</b></td>
+            <td width='27%' class='tdacta'><b>Lic:</b> 20530<br><a href='view.php?jugador=20530&tempo=MTI='><b>GUERRA FERNANDEZ, JULIA</b></a></td>
+            <td style='vertical-align: middle; text-align: center;'><b>X</b></td>
+            <td width='27%' class='tdacta'><b>Lic:</b> 20849<br><a href='view.php?jugador=20849&tempo=MTI='><b>SANCHEZ AGÜERA, CARLA</b></a></td>
+            <td style='vertical-align: middle; text-align: center;' width='6%'>11-9</td><td style='vertical-align: middle; text-align: center;' width='6%'>11-5</td><td style='vertical-align: middle; text-align: center;' width='6%'>8-11</td><td style='vertical-align: middle; text-align: center;' width='6%'>13-15</td><td style='vertical-align: middle; text-align: center;' width='6%'>11-8</td>
+            <td style='vertical-align: middle; text-align: center;' class='hidden-xs hidden-sm' width='8%'>
+                <b><span style='color: #21610B;'>3</span><span style='color: #000000;'> - </span><span style='color: #FF8000;'>2</span></b>
+            </td>
+            <td style='vertical-align: middle; text-align: center;' class='hidden-xs hidden-sm' width='8%'><b>1 - 1</b></td>
+        </tr><tr style='border: 0px solid #CECECE;'>
+            <td style='vertical-align: middle; text-align: center;'><b>C</b></td>
+            <td width='27%' class='tdacta'><b>Lic:</b> 23573<br><a href='view.php?jugador=23573&tempo=MTI='><b>MONTERO CAAVEIRO, CANDELA</b></a></td>
+            <td style='vertical-align: middle; text-align: center;'><b>Z</b></td>
+            <td width='27%' class='tdacta'><b>Lic:</b> 48272<br><a href='view.php?jugador=48272&tempo=MTI='><b>ARANEDA GUBELIN, FERNANDA EILEEN</b></a></td>
+            <td style='vertical-align: middle; text-align: center;' width='6%'>13-11</td><td style='vertical-align: middle; text-align: center;' width='6%'>4-11</td><td style='vertical-align: middle; text-align: center;' width='6%'>4-11</td><td style='vertical-align: middle; text-align: center;' width='6%'>11-8</td><td style='vertical-align: middle; text-align: center;' width='6%'>11-8</td>
+            <td style='vertical-align: middle; text-align: center;' class='hidden-xs hidden-sm' width='8%'>
+                <b><span style='color: #21610B;'>3</span><span style='color: #000000;'> - </span><span style='color: #FF8000;'>2</span></b>
+            </td>
+            <td style='vertical-align: middle; text-align: center;' class='hidden-xs hidden-sm' width='8%'><b>2 - 1</b></td>
+        </tr><tr style='border: 0px solid #CECECE;'>
+            <td style='vertical-align: middle; text-align: center;'><b>A</b></td>
+            <td width='27%' class='tdacta'><b>Lic:</b> 27808<br><a href='view.php?jugador=27808&tempo=MTI='><b>SAURA GOMEZ, LUCIA</b></a></td>
+            <td style='vertical-align: middle; text-align: center;'><b>X</b></td>
+            <td width='27%' class='tdacta'><b>Lic:</b> 20849<br><a href='view.php?jugador=20849&tempo=MTI='><b>SANCHEZ AGÜERA, CARLA</b></a></td>
+            <td style='vertical-align: middle; text-align: center;' width='6%'>7-11</td><td style='vertical-align: middle; text-align: center;' width='6%'>11-6</td><td style='vertical-align: middle; text-align: center;' width='6%'>7-11</td><td style='vertical-align: middle; text-align: center;' width='6%'>8-11</td><td style='vertical-align: middle; text-align: center;' width='6%'></td>
+            <td style='vertical-align: middle; text-align: center;' class='hidden-xs hidden-sm' width='8%'>
+                <b><span style='color: #FF8000;'>1</span><span style='color: #000000;'> - </span><span style='color: #21610B;'>3</span></b>
+            </td>
+            <td style='vertical-align: middle; text-align: center;' class='hidden-xs hidden-sm' width='8%'><b>2 - 2</b></td>
+        </tr><tr style='border: 0px solid #CECECE;'>
+            <td style='vertical-align: middle; text-align: center;'><b>C</b></td>
+            <td width='27%' class='tdacta'><b>Lic:</b> 23573<br><a href='view.php?jugador=23573&tempo=MTI='><b>MONTERO CAAVEIRO, CANDELA</b></a></td>
+            <td style='vertical-align: middle; text-align: center;'><b>Y</b></td>
+            <td width='27%' class='tdacta'><b>Lic:</b> 35258<br><a href='view.php?jugador=35258&tempo=MTI='><b>URIA SANZ, LOLA</b></a></td>
+            <td style='vertical-align: middle; text-align: center;' width='6%'>11-4</td><td style='vertical-align: middle; text-align: center;' width='6%'>11-8</td><td style='vertical-align: middle; text-align: center;' width='6%'>6-11</td><td style='vertical-align: middle; text-align: center;' width='6%'>13-11</td><td style='vertical-align: middle; text-align: center;' width='6%'></td>
+            <td style='vertical-align: middle; text-align: center;' class='hidden-xs hidden-sm' width='8%'>
+                <b><span style='color: #21610B;'>3</span><span style='color: #000000;'> - </span><span style='color: #FF8000;'>1</span></b>
+            </td>
+            <td style='vertical-align: middle; text-align: center;' class='hidden-xs hidden-sm' width='8%'><b>3 - 2</b></td>
+        </tr><tr style='border: 0px solid #CECECE;'>
+            <td style='vertical-align: middle; text-align: center;'><b>B</b></td>
+            <td width='27%' class='tdacta'><b>Lic:</b> 20530<br><a href='view.php?jugador=20530&tempo=MTI='><b>GUERRA FERNANDEZ, JULIA</b></a></td>
+            <td style='vertical-align: middle; text-align: center;'><b>Z</b></td>
+            <td width='27%' class='tdacta'><b>Lic:</b> 48272<br><a href='view.php?jugador=48272&tempo=MTI='><b>ARANEDA GUBELIN, FERNANDA EILEEN</b></a></td>
+            <td style='vertical-align: middle; text-align: center;' width='6%'>5-11</td><td style='vertical-align: middle; text-align: center;' width='6%'>5-11</td><td style='vertical-align: middle; text-align: center;' width='6%'>6-11</td><td style='vertical-align: middle; text-align: center;' width='6%'></td><td style='vertical-align: middle; text-align: center;' width='6%'></td>
+            <td style='vertical-align: middle; text-align: center;' class='hidden-xs hidden-sm' width='8%'>
+                <b><span style='color: #FF8000;'>0</span><span style='color: #000000;'> - </span><span style='color: #21610B;'>3</span></b>
+            </td>
+            <td style='vertical-align: middle; text-align: center;' class='hidden-xs hidden-sm' width='8%'><b>3 - 3</b></td>
+        </tr><tr style='border: 0px solid #CECECE;'>
+            <td style='vertical-align: middle; text-align: center;'><b>D</b></td>
+            <td width='27%' class='tdacta'><a href='view.php?jugador=27808&tempo=MTI='><b>SAURA GOMEZ, LUCIA</b></a><br><a href='#23573#'><b>MONTERO CAAVEIRO, CANDELA</b></a></td>
+            <td style='vertical-align: middle; text-align: center;'><b>D</b></td>
+            <td width='27%' class='tdacta'><a href='view.php?jugador=20849&tempo=MTI='><b>SANCHEZ AGÜERA, CARLA</b></a><br><a href='#48272#'><b>ARANEDA GUBELIN, FERNANDA EILEEN</b></a></td>
+            <td style='vertical-align: middle; text-align: center;' width='6%'>11-6</td><td style='vertical-align: middle; text-align: center;' width='6%'>8-11</td><td style='vertical-align: middle; text-align: center;' width='6%'>9-11</td><td style='vertical-align: middle; text-align: center;' width='6%'>11-7</td><td style='vertical-align: middle; text-align: center;' width='6%'>11-7</td>
+            <td style='vertical-align: middle; text-align: center;' class='hidden-xs hidden-sm' width='8%'>
+                <b><span style='color: #21610B;'>3</span><span style='color: #000000;'> - </span><span style='color: #FF8000;'>2</span></b>
+            </td>
+            <td style='vertical-align: middle; text-align: center;' class='hidden-xs hidden-sm' width='8%'><b>4 - 3</b></td>
+        </tr><tr><td colspan='4'></td><td colspan='2' style='text-align: center; font-size: 90%;'><b>Juegos:<br></b>14 / 16</td>
+              <td colspan='2' style='text-align: center; font-size: 90%;'><b>Puntos<br></b>275 / 287</td>
+              <td></td><td colspan='2' class='hidden-xs hidden-sm'></td>
+        </tr>
+    </table></td></tr><tr style='background-color: #FFFFFF;'><td colspan='7' style='color: #515151;'><span style='color: #000000;'><b>Lugar: </b>LOCAL SOCIAL A SOLAINA - Narón (A Coruña)<br><b>&Aacute;rbitro: </b>LUIS ANGEL BECEIRO CELEIRO</span></td></tr></table><table class='table table-sm' style='color: #FFFFFF; border: #F1F1F0 1px solid;'>
+                        <tr style='vertical-align: middle; background-color: #FFFFFF; color: #000000;'>
+                            <td style='vertical-align: middle; color: #515151;' align='center' width='20%' colspan='2'>04/10/2026<br>10:30</td>
+                            <td style='vertical-align: middle;' align='right' width='35%'><b><a href='?liga=Mg==&grupo=1&subgrupo=S&jornada=0&equipo=1113&sexo=F'>PONTEVEDRA T.M.</a></b></td>
+                            <td style='vertical-align: middle; font-size: 111%; color: #FFFFFF; border: 7px solid #ffffff; background-color: #434649;' align='center' width='5%'><b>1</b></td>
+                            <td style='vertical-align: middle; font-size: 111%; color: #FFFFFF; border: 7px solid #ffffff; background-color: #434649;' align='center' width='5%'><b>5</b></td>
+                            <td style='vertical-align: middle;' align='left' width='35%'><b><a href='?liga=Mg==&grupo=1&subgrupo=S&jornada=0&equipo=20222677&sexo=F'>MURPROTEC - ALCOBENDAS TM</a></b></td>
+                            <td width='4%'><a href='https://clubs.rfetm.es/ligas/partido/32474/imprimir/acta' target='_blank'><img src='imag/impresora.png' height='22'></a></td>
+                        </tr><tr><td colspan='7'><table class='table table-bordered' style='border: 1px solid #CECECE;'>
+        <tr style='background-color: #F1F1F1; font-weight: bold; text-align: center;'>
+            <td></td><td class='tdacta'>MURPROTEC - ALCOBENDAS TM</td>
+            <td></td><td class='tdacta'>PONTEVEDRA T.M.</td>
+            <td>J1</td><td>J2</td><td>J3</td><td>J4</td><td>J5</td>
+            <td class='hidden-xs hidden-sm'></td><td class='hidden-xs hidden-sm'></td>
+        </tr><tr style='border: 0px solid #CECECE;'>
+            <td style='vertical-align: middle; text-align: center;'><b>A</b></td>
+            <td width='27%' class='tdacta'><b>Lic:</b> 4855<br><a href='view.php?jugador=4855&tempo=MTI='><b>CHEN CHEN, FANG NING</b></a></td>
+            <td style='vertical-align: middle; text-align: center;'><b>Y</b></td>
+            <td width='27%' class='tdacta'><b>Lic:</b> 24230<br><a href='view.php?jugador=24230&tempo=MTI='><b>ALVAREZ LOPEZ, EMMA</b></a></td>
+            <td style='vertical-align: middle; text-align: center;' width='6%'>11-4</td><td style='vertical-align: middle; text-align: center;' width='6%'>11-9</td><td style='vertical-align: middle; text-align: center;' width='6%'>11-7</td><td style='vertical-align: middle; text-align: center;' width='6%'></td><td style='vertical-align: middle; text-align: center;' width='6%'></td>
+            <td style='vertical-align: middle; text-align: center;' class='hidden-xs hidden-sm' width='8%'>
+                <b><span style='color: #21610B;'>3</span><span style='color: #000000;'> - </span><span style='color: #FF8000;'>0</span></b>
+            </td>
+            <td style='vertical-align: middle; text-align: center;' class='hidden-xs hidden-sm' width='8%'><b>1 - 0</b></td>
+        </tr><tr style='border: 0px solid #CECECE;'>
+            <td style='vertical-align: middle; text-align: center;'><b>B</b></td>
+            <td width='27%' class='tdacta'><b>Lic:</b> 33492<br><a href='view.php?jugador=33492&tempo=MTI='><b>MARCOS BEJAR, CHLOE</b></a></td>
+            <td style='vertical-align: middle; text-align: center;'><b>X</b></td>
+            <td width='27%' class='tdacta'><b>Lic:</b> 26947<br><a href='view.php?jugador=26947&tempo=MTI='><b>GUO CHEN, JIAQI</b></a></td>
+            <td style='vertical-align: middle; text-align: center;' width='6%'>7-11</td><td style='vertical-align: middle; text-align: center;' width='6%'>11-8</td><td style='vertical-align: middle; text-align: center;' width='6%'>11-7</td><td style='vertical-align: middle; text-align: center;' width='6%'>11-8</td><td style='vertical-align: middle; text-align: center;' width='6%'></td>
+            <td style='vertical-align: middle; text-align: center;' class='hidden-xs hidden-sm' width='8%'>
+                <b><span style='color: #21610B;'>3</span><span style='color: #000000;'> - </span><span style='color: #FF8000;'>1</span></b>
+            </td>
+            <td style='vertical-align: middle; text-align: center;' class='hidden-xs hidden-sm' width='8%'><b>2 - 0</b></td>
+        </tr><tr style='border: 0px solid #CECECE;'>
+            <td style='vertical-align: middle; text-align: center;'><b>C</b></td>
+            <td width='27%' class='tdacta'><b>Lic:</b> 38506<br><a href='view.php?jugador=38506&tempo=MTI='><b>ECHEVERRI OCAMPO, MANUELA</b></a></td>
+            <td style='vertical-align: middle; text-align: center;'><b>Z</b></td>
+            <td width='27%' class='tdacta'><b>Lic:</b> 35410<br><a href='view.php?jugador=35410&tempo=MTI='><b>PRADO COEJO, ALBA</b></a></td>
+            <td style='vertical-align: middle; text-align: center;' width='6%'>4-11</td><td style='vertical-align: middle; text-align: center;' width='6%'>11-7</td><td style='vertical-align: middle; text-align: center;' width='6%'>11-9</td><td style='vertical-align: middle; text-align: center;' width='6%'>4-11</td><td style='vertical-align: middle; text-align: center;' width='6%'>11-6</td>
+            <td style='vertical-align: middle; text-align: center;' class='hidden-xs hidden-sm' width='8%'>
+                <b><span style='color: #21610B;'>3</span><span style='color: #000000;'> - </span><span style='color: #FF8000;'>2</span></b>
+            </td>
+            <td style='vertical-align: middle; text-align: center;' class='hidden-xs hidden-sm' width='8%'><b>3 - 0</b></td>
+        </tr><tr style='border: 0px solid #CECECE;'>
+            <td style='vertical-align: middle; text-align: center;'><b>A</b></td>
+            <td width='27%' class='tdacta'><b>Lic:</b> 4855<br><a href='view.php?jugador=4855&tempo=MTI='><b>CHEN CHEN, FANG NING</b></a></td>
+            <td style='vertical-align: middle; text-align: center;'><b>X</b></td>
+            <td width='27%' class='tdacta'><b>Lic:</b> 26947<br><a href='view.php?jugador=26947&tempo=MTI='><b>GUO CHEN, JIAQI</b></a></td>
+            <td style='vertical-align: middle; text-align: center;' width='6%'>11-9</td><td style='vertical-align: middle; text-align: center;' width='6%'>9-11</td><td style='vertical-align: middle; text-align: center;' width='6%'>11-8</td><td style='vertical-align: middle; text-align: center;' width='6%'>11-4</td><td style='vertical-align: middle; text-align: center;' width='6%'></td>
+            <td style='vertical-align: middle; text-align: center;' class='hidden-xs hidden-sm' width='8%'>
+                <b><span style='color: #21610B;'>3</span><span style='color: #000000;'> - </span><span style='color: #FF8000;'>1</span></b>
+            </td>
+            <td style='vertical-align: middle; text-align: center;' class='hidden-xs hidden-sm' width='8%'><b>4 - 0</b></td>
+        </tr><tr style='border: 0px solid #CECECE;'>
+            <td style='vertical-align: middle; text-align: center;'><b>C</b></td>
+            <td width='27%' class='tdacta'><b>Lic:</b> 38506<br><a href='view.php?jugador=38506&tempo=MTI='><b>ECHEVERRI OCAMPO, MANUELA</b></a></td>
+            <td style='vertical-align: middle; text-align: center;'><b>Y</b></td>
+            <td width='27%' class='tdacta'><b>Lic:</b> 24230<br><a href='view.php?jugador=24230&tempo=MTI='><b>ALVAREZ LOPEZ, EMMA</b></a></td>
+            <td style='vertical-align: middle; text-align: center;' width='6%'>6-11</td><td style='vertical-align: middle; text-align: center;' width='6%'>11-8</td><td style='vertical-align: middle; text-align: center;' width='6%'>11-8</td><td style='vertical-align: middle; text-align: center;' width='6%'>11-6</td><td style='vertical-align: middle; text-align: center;' width='6%'></td>
+            <td style='vertical-align: middle; text-align: center;' class='hidden-xs hidden-sm' width='8%'>
+                <b><span style='color: #21610B;'>3</span><span style='color: #000000;'> - </span><span style='color: #FF8000;'>1</span></b>
+            </td>
+            <td style='vertical-align: middle; text-align: center;' class='hidden-xs hidden-sm' width='8%'><b>5 - 0</b></td>
+        </tr><tr style='border: 0px solid #CECECE;'>
+            <td style='vertical-align: middle; text-align: center;'><b>B</b></td>
+            <td width='27%' class='tdacta'><b>Lic:</b> 33492<br><a href='view.php?jugador=33492&tempo=MTI='><b>MARCOS BEJAR, CHLOE</b></a></td>
+            <td style='vertical-align: middle; text-align: center;'><b>Z</b></td>
+            <td width='27%' class='tdacta'><b>Lic:</b> 35410<br><a href='view.php?jugador=35410&tempo=MTI='><b>PRADO COEJO, ALBA</b></a></td>
+            <td style='vertical-align: middle; text-align: center;' width='6%'>6-11</td><td style='vertical-align: middle; text-align: center;' width='6%'>11-3</td><td style='vertical-align: middle; text-align: center;' width='6%'>10-12</td><td style='vertical-align: middle; text-align: center;' width='6%'>11-4</td><td style='vertical-align: middle; text-align: center;' width='6%'>7-11</td>
+            <td style='vertical-align: middle; text-align: center;' class='hidden-xs hidden-sm' width='8%'>
+                <b><span style='color: #FF8000;'>2</span><span style='color: #000000;'> - </span><span style='color: #21610B;'>3</span></b>
+            </td>
+            <td style='vertical-align: middle; text-align: center;' class='hidden-xs hidden-sm' width='8%'><b>5 - 1</b></td>
+        </tr><tr><td colspan='4'></td><td colspan='2' style='text-align: center; font-size: 90%;'><b>Juegos:<br></b>17 / 8</td>
+              <td colspan='2' style='text-align: center; font-size: 90%;'><b>Puntos<br></b>240 / 204</td>
+              <td></td><td colspan='2' class='hidden-xs hidden-sm'></td>
+        </tr>
+    </table></td></tr><tr style='background-color: #FFFFFF;'><td colspan='7' style='color: #515151;'><span style='color: #000000;'><b>Lugar: </b>PABELLON PRINCIPE FELIPE DE PONTEVEDRA - Pontevedra (Pontevedra)<br><b>&Aacute;rbitro: </b>ALBERTO RIAL GONDAR</span></td></tr></table>
+                                        <hr>
+
+                                        
+                                </div>
+
+                        </div>
+                        
+                        <div class="col-12 col-md-3 mt-4">
+                                <div class="row">    
+                                        <div class="col-12">           
+                                                <h4 class="text-decoration-none text-dark">Enlaces</h4>
+                                                <div class="section-title-separator secondary mb-4"></div>
+                                        </div>
+                                        
+                                        <div class='col-6 col-md-12 py-2'><a href='https://tienda.rfetm.es/'><img src='/images/ganchos/promo_pelota2.jpg' class='w-100' title='TIENDA RFETM' /></a></div><div class='col-6 col-md-12 py-2'><a href='https://rfetm.es/resultados/2025-2026/view.php?liga=MQ==&grupo=0&subgrupo=S&jornada=0&sexo=F'><img src='/images/ganchos/iberdrola_LIGA.png' class='w-100' title='Iberdrola' /></a></div>                                </div> 
+
+                                <div class="pt-4"></div>
+
+                                <div class="row"> 
+                                        <div class="col-12">
+                                                <h4 class="text-decoration-none text-dark">Otros contenidos</h4>
+                                                <div class="section-title-separator secondary mb-4"></div>
+                                        </div>
+
+                                        <div class='col-12 col-xs-6 col-md-12 py-2'><a href='/contenido/17-pasos-caso-accidente' target='_self'><img src='/images/patrocinadores/parteaccidente.png' class='w-100' /></a></div><div class='col-12 col-xs-6 col-md-12 py-2'><a href='https://clubs.rfetm.es/' target=''><img src='/images/patrocinadores/inscripciones.png' class='w-100' /></a></div><div class='col-12 col-xs-6 col-md-12 py-2'><a href='https://clubs.rfetm.es/' target='_blank'><img src='/images/patrocinadores/inscripciones2.png' class='w-100' /></a></div><div class='col-12 col-xs-6 col-md-12 py-2'><a href='https://ctna.rfetm.es/' target='_blank'><img src='/images/patrocinadores/intro-resultados.png' class='w-100' /></a></div><div class='col-12 col-xs-6 col-md-12 py-2'><a href='/circulares/0' target='_self'><img src='/images/patrocinadores/circulares.png' class='w-100' /></a></div><div class='col-12 col-xs-6 col-md-12 py-2'><a href='/circularesynotasInteres' target='_self'><img src='/images/patrocinadores/circulares-int.png' class='w-100' /></a></div><div class='col-12 col-xs-6 col-md-12 py-2'><a href='/notas-informativas' target='_self'><img src='/images/patrocinadores/notas.png' class='w-100' /></a></div><div class='col-12 col-xs-6 col-md-12 py-2'><a href='/descargas-3' target='_self'><img src='/images/patrocinadores/d10.png' class='w-100' /></a></div><div class='col-12 col-xs-6 col-md-12 py-2'><a href='/lista-fftt' target='_self'><img src='/images/patrocinadores/fftt.png' class='w-100' /></a></div><div class='col-12 col-xs-6 col-md-12 py-2'><a href='/noticia/4138-protocolo-para-la-prevencion-deteccion-y-actuacion-frente-el-acoso-y-el-abuso-sexual' target='_self'><img src='/images/patrocinadores/d9.png' class='w-100' /></a></div><div class='col-12 col-xs-6 col-md-12 py-2'><a href='https://www.csd.gob.es/sites/default/files/media/files/2018-09/manifiesto-mujer-y-deporte-def.pdf' target='_blank'><img src='/images/patrocinadores/d11.jpg' class='w-100' /></a></div><div class='col-12 col-xs-6 col-md-12 py-2'><a href='http://www.ittf.com' target='_blank'><img src='/images/patrocinadores/ittf.png' class='w-100' /></a></div><div class='col-12 col-xs-6 col-md-12 py-2'><a href='http://www.ettu.org' target='_blank'><img src='/images/patrocinadores/ettu.png' class='w-100' /></a></div><div class='col-12 col-xs-6 col-md-12 py-2'><a href='http://www.fibetm.net' target='_blank'><img src='/images/patrocinadores/fibe.png' class='w-100' /></a></div>  
+                                </div>                      
+                        
+                        </div>
+                </div>
+        </div>
+
+        <footer>  
+    <div class="container">  
+        <div class="bg-light py-2 px-4 mx-n3">
+    <div class="row bg-white d-flex justify-content-center">
+     
+
+<div class='col-4 col-md-1 p-2 bg-white'><div class='h-100 d-flex align-items-center justify-content-center'><a href='http://www.csd.gob.es' target='_blank'><img src='http://rfetm.es/images/patrocinadores/csd.png' class='w-100' /></a></div></div><div class='col-4 col-md-1 p-2 bg-white'><div class='h-100 d-flex align-items-center justify-content-center'><a href='https://www.csd.gob.es/es/promocion-del-deporte/universo-mujer-ii' target='_blank'><img src='http://rfetm.es/images/patrocinadores/universo-mujer-V-web.png' class='w-100' /></a></div></div><div class='col-4 col-md-1 p-2 bg-white'><div class='h-100 d-flex align-items-center justify-content-center'><a href='http://www.coe.es' target='_blank'><img src='http://rfetm.es/images/patrocinadores/coe.png' class='w-100' /></a></div></div><div class='col-4 col-md-1 p-2 bg-white'><div class='h-100 d-flex align-items-center justify-content-center'><a href='http://www.paralimpicos.es' target='_blank'><img src='http://rfetm.es/images/patrocinadores/cpe_colnew.png' class='w-100' /></a></div></div><div class='col-4 col-md-1 p-2 bg-white'><div class='h-100 d-flex align-items-center justify-content-center'><a href='https://www.joma-sport.com/' target='_blank'><img src='http://rfetm.es/images/patrocinadores/joma.jpg' class='w-100' /></a></div></div><div class='col-4 col-md-1 p-2 bg-white'><div class='h-100 d-flex align-items-center justify-content-center'><a href='https://joola.com/' target='_blank'><img src='http://rfetm.es/images/patrocinadores/JOOLA_v.png' class='w-100' /></a></div></div><div class='col-4 col-md-1 p-2 bg-white'><div class='h-100 d-flex align-items-center justify-content-center'><a href='https://www.iberdrola.es/' target='_blank'><img src='http://rfetm.es/images/patrocinadores/iberdrola.jpg' class='w-100' /></a></div></div><div class='col-4 col-md-1 p-2 bg-white'><div class='h-100 d-flex align-items-center justify-content-center'><a href='http://www.selae.es/es/web-corporativa/responsabilidad-social/con-el-deporte/con-el-deporte.info' target='_blank'><img src='http://rfetm.es/images/patrocinadores/loterias.jpg' class='w-100' /></a></div></div><div class='col-4 col-md-1 p-2 bg-white'><div class='h-100 d-flex align-items-center justify-content-center'><a href='' target='_blank'><img src='http://rfetm.es/images/patrocinadores/verallia.png' class='w-100' /></a></div></div><div class='col-4 col-md-1 p-2 bg-white'><div class='h-100 d-flex align-items-center justify-content-center'><a href='https://www.halconviajes.com' target='_blank'><img src='http://rfetm.es/images/patrocinadores/halcon.png' class='w-100' /></a></div></div>        
+            </div>
+</div>    </div>
+
+
+
+
+
+
+
+
+
+    <div class="container-fluid bg-oscuro">
+        <div class="container text-white">
+            <div class="row py-3">
+                <div class="col-12 col-md-6 col-lg-2 p-3 text-center">
+                    <img src="http://rfetm.es/images/logoR.png" class="w-100" style="max-width: 250px;" alt="logo RFETM">  
+                </div>
+                <div class="col-12 col-md-6 col-lg-4 p-3 text-center text-md-left">
+                    <b>REAL FEDERACIÓN ESPAÑOLA DE TENIS DE MESA</b><br><br>
+                    C/ Ferraz, 16 - 1º Izquierda<br>
+                    28008 - MADRID<br>
+                    <small>Entidad fundada el 20 de marzo de 1942 e inscrita el 25 de septiembre de 1981 en el Registro de Asociaciones Deportivas del CSD con el número 42</small> 
+                </div>
+                <div class="col-12 col-md-4 col-lg-2 p-3 border-left border-gray text-center text-md-left">
+                    <div class="text-center mb-4">
+                        <h5><b>Redes Sociales</b></h5> 
+                    </div>
+                    <div class="w-100 d-flex justify-content-around ">
+                        <a class="text-light" href="https://twitter.com/rfetm_tenismesa" target="_blank"><i class="fab fa-twitter fa-2x"></i></a>
+                        <a class="text-light" href="http://www.facebook.com/RealFederacionEspanolaTenisMesa" target="_blank"><i class="fab fa-facebook fa-2x"></i></a>
+                        <a class="text-light" href="http://www.youtube.com/user/rfetm" target="_blank"><i class="fab fa-youtube fa-2x"></i></a>
+                        <a class="text-light" href="https://www.instagram.com/rfetm/?hl=es" target="_blank"><i class="fab fa-instagram fa-2x"></i></a>
+                        <a class="text-light" href="https://www.flickr.com/photos/rfetm/" target="_blank"><i class="fab fa-flickr fa-2x"></i></a>                              
+                    </div>
+                </div>
+                <div class="col-12 col-md-4 col-lg-2 p-3 border-left border-gray text-center">
+                    <div class="mb-4">
+                        <h5><b>Contacto</b></h5> 
+                    </div>                    
+                    Teléfono: 91.542.33.87<br>
+                    <a class="text-white" href="#">rfetm@rfetm.com</a><br>
+                    <a class="text-white" href="/formulario-contacto"><i class="fas fa-envelope mr-2"></i> Formulario de contacto</a>
+                </div>
+                <div class="col-12 col-md-4 col-lg-2 p-3 border-left border-gray text-center pt-5">
+                    <a class="text-white" href="http://rfetm.es/contenido/33-aviso-legal">
+                        Aviso Legal</a><br>
+                    <a class="text-white" href="http://rfetm.es/contenido/33-aviso-legal?tab=2">
+                        Política de Protección de Datos
+                    </a><br>
+                    <a class="text-white" href="http://rfetm.es/contenido/33-aviso-legal?tab=3">
+                        Política de cookies
+                    </a>
+                </div>                                                                           
+            </div>
+        </div>
+    </div>
+</footer></body>
+
+</html>

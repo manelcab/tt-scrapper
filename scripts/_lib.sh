@@ -192,3 +192,43 @@ grp=sorted({(x['comp'],x['grp']) for x in r})
 print(f'    → {len(r)} incidencia(s) en {len(grp)} grupo(s). Recarga esos grupos con --force')
 print('      (la reconciliación borra lo que ya no está en la web) o audita con scripts/detect_orphans.py.')"
 }
+
+# report_no_individuals <competition_id...>:
+#   JORNADAS con encuentros jugados en las que NINGUNO tiene partidos individuales.
+#   Es la huella de un parser de actas roto: en nov-2026 la RFETM pasó a la clase
+#   `table-bordered` (el parser buscaba `table-borderer`) y las últimas jornadas se
+#   cargaron sin individuales, mientras las antiguas conservaban los suyos (por eso
+#   se mira por jornada y no por grupo). Tampoco se mira por encuentro, para no
+#   avisar de las incomparecencias (resultado sin acta), que son legítimas.
+#   Solo para competiciones que SÍ cargan actas (hoy RFETM; las territoriales FCTT
+#   aún no las cargan).
+report_no_individuals() {
+  [ "$#" -gt 0 ] || return 0
+  local in
+  in="$(printf "'%s'," "$@")"; in="${in%,}"
+  echo "🧾 Jornadas con encuentros jugados y SIN ningún partido individual (¿parser roto?):"
+  d1_json "
+      SELECT e.competition_id AS comp, e.group_id AS grp, e.matchday_number AS j,
+             COUNT(*) AS jugados
+      FROM encounter e
+      WHERE e.competition_id IN (${in}) AND e.status='completed'
+        AND IFNULL(e.score_local,0)+IFNULL(e.score_visitor,0) > 0
+      GROUP BY e.competition_id, e.group_id, e.matchday_number
+      HAVING SUM(EXISTS (SELECT 1 FROM individual_match im
+                         WHERE im.competition_id=e.competition_id
+                           AND im.encounter_id=e.id)) = 0
+      ORDER BY 1, 2, 3;" \
+    | "$PY" -c "import json,sys
+try:
+    r=json.load(sys.stdin)[0]['results']
+except Exception:
+    print('    ↳ (no se pudo consultar la D1)'); sys.exit(0)
+if not r:
+    print('    ✅ todas las jornadas jugadas tienen actas individuales.'); sys.exit(0)
+for x in r[:60]:
+    print(f\"    · {x['comp']:<11} {x['grp']:<16} J{x['j']:<3} {x['jugados']} jugados, 0 individuales\")
+if len(r)>60:
+    print(f'    · … y {len(r)-60} más')
+grp={(x['comp'],x['grp']) for x in r}
+print(f'    → {len(r)} jornada(s) en {len(grp)} grupo(s). Revisa el parser de actas y recarga con --force.')"
+}
